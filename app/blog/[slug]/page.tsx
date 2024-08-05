@@ -77,21 +77,21 @@ export default function Blog({ params }) {
 
   const copyright =
   `
-  © ${post.metadata.publishedAt} ${NAME}. All rights reserved.
+  © ${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()} ${NAME}. All rights reserved.
 
   This content may be freely reproduced, displayed, modified, or distributed with proper attribution to ${NAME} and a link to the article: 
   
-  ${NAME}(${post.metadata.publishedAt}). ${post.metadata.title}. ${baseUrl}/blog/${post.slug}.
+  ${NAME}(${post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date}). ${post.metadata.title}. ${baseUrl}/blog/${post.slug}.
   `
 
   const texRef =
   `
     \`\`\`
     @misc{
-      ${NAME}${new Date(post.metadata.publishedAt).getFullYear().toString()},
+      ${NAME}${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()},
       author = {${NAME}},
       title = {${post.metadata.title}},
-      year = {${new Date(post.metadata.publishedAt).getFullYear().toString()}},
+      year = {${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()}},
       publisher = {${siteName}},
       journal = {${siteName}},
       url={${baseUrl}/blog/${post.slug}}
@@ -110,8 +110,8 @@ export default function Blog({ params }) {
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
             headline: post.metadata.title,
-            datePublished: post.metadata.publishedAt,
-            dateModified: post.metadata.publishedAt,
+            datePublished: post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date,
+            dateModified: post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date,
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${baseUrl}${post.metadata.image}`
@@ -129,7 +129,7 @@ export default function Blog({ params }) {
       </h1>
       <div className="flex justify-between items-center mt-2 mb-8 text-sm">
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          {formatDate(post.metadata.publishedAt)}
+          {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:(post.metadata.date.split(" ")[0]+"T"+post.metadata.date.split(" ")[1]))}
         </p>
       </div>
       <article className="prose">
