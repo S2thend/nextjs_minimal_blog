@@ -9,7 +9,7 @@ export function BlogPosts({pageId, entries}) {
       {allBlogs
         .sort((a, b) => {
           if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
+            new Date(a.metadata.publishedAt?a.metadata.publishedAt:a.metadata.date.split(" ")[0]) > new Date(b.metadata.publishedAt?b.metadata.publishedAt:b.metadata.date.split(" ")[0])
           ) {
             return -1
           }
@@ -28,8 +28,8 @@ export function BlogPosts({pageId, entries}) {
               <p className="text-orange-500 dark:text-pink-300 tracking-tight font-bold">
                 {post.metadata.title}
               </p>
-              <p className="text-neutral-600 dark:text-neutral-400 w-[100px] tabular-nums">
-                {formatDate(post.metadata.publishedAt, false)}
+              <p className="text-neutral-600 dark:text-neutral-400 w-90 tabular-nums">
+                {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date.split(" ")[0], false)}
               </p>
             </div>
           </Link>
