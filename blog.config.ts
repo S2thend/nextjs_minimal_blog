@@ -5,7 +5,7 @@ export const siteName= 'borui\'s blog'
 export const locale= 'en_US'
 export const type= 'website'
 export const NAME= 'borui'
-export const PAGINATION_PER_PAGE = 1
+export const PAGINATION_PER_PAGE = 8
 export const AVATAR = "https://avatars.githubusercontent.com/u/81468081"
 export const HOME_CONTENT = 
     `I'm a Vim enthusiast and tab advocate, finding unmatched efficiency in
