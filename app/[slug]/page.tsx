@@ -2,6 +2,8 @@ import { BlogPosts } from 'app/components/posts'
 import { getBlogPosts } from 'app/blog/utils'
 import { PAGINATION_PER_PAGE } from 'blog.config'
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   let posts = getBlogPosts()
 

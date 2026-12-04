@@ -1,19 +1,8 @@
-/**
- * @type {import('next').NextConfig}
- */
-const nextConfig = {
-    output: 'export',
-   
-    // Optional: Change links `/me` -> `/me/` and emit `/me.html` -> `/me/index.html`
-    // trailingSlash: true,
-   
-    // Optional: Prevent automatic `/me` -> `/me/`, instead preserve `href`
-    // skipTrailingSlashRedirect: true,
-   
-    // Optional: Change the output directory `out` -> `dist`
-    // distDir: 'dist',
+const { PHASE_DEVELOPMENT_SERVER } = require('next/constants')
 
-    images: { unoptimized: true }
-  }
-   
-  module.exports = nextConfig
+/** @type {import('next').NextConfig} */
+module.exports = (phase) => ({
+  // In dev, export mode compares encoded request URLs to decoded static paths.
+  output: phase === PHASE_DEVELOPMENT_SERVER ? undefined : 'export',
+  images: { unoptimized: true },
+})
