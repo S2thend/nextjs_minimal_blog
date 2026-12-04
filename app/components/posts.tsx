@@ -17,21 +17,19 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
           .map(({ primary: { post, language }, translations }) => (
             <div
               key={post.slug}
-              className="relative mb-4 flex flex-col md:flex-row md:gap-x-2"
+              className="relative mb-4 flex flex-col md:flex-row md:gap-x-2 motion-safe:transition-transform motion-safe:ease-in-out motion-safe:hover:scale-105"
             >
               <p>
                 <Link href={post.href} hrefLang={language || undefined}
-                  className="group text-orange-500 dark:text-pink-300 tracking-tight font-bold no-underline after:absolute after:inset-0">
-                  <span className="pointer-events-none inline-block origin-right motion-safe:transition-transform motion-safe:ease-in-out motion-safe:group-hover:scale-105">
-                    {post.metadata.title}
-                  </span>
+                  className="text-orange-500 dark:text-pink-300 tracking-tight font-bold no-underline after:absolute after:inset-0">
+                  {post.metadata.title}
                 </Link>
                 {translations.map(version => {
                   const label = version.language === 'zh' ? '中' : version.language
                   return (
                     <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
                       aria-label={`[${label}] ${version.post.metadata.title}`}
-                      className="relative ml-2 inline-block rounded px-1 text-sm no-underline motion-safe:transition-transform motion-safe:ease-in-out motion-safe:hover:scale-105 hover:bg-neutral-200 focus-visible:bg-neutral-200 dark:hover:bg-neutral-700 dark:focus-visible:bg-neutral-700">
+                      className="relative ml-2 inline-block rounded px-1 text-sm no-underline hover:bg-neutral-200 focus-visible:bg-neutral-200 dark:hover:bg-neutral-700 dark:focus-visible:bg-neutral-700">
                       [<span className="underline underline-offset-2">{label}</span>]
                     </Link>
                   )
