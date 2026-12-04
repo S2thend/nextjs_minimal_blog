@@ -13,6 +13,9 @@
 /out/
 /public/
 
+# blog posts
+/app/blog/posts/
+
 # production
 /build
 
