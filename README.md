@@ -61,5 +61,6 @@ serves extensionless page URLs. The same generated index is available at
 `/search` during `npm run dev`; rebuild after editing posts to refresh it.
 
 Add a YAML list such as `tags: [React, Docker]` to post frontmatter to include
-the post in tag browsing. The search page shows the 12 most common tags. Each
+the post in tag browsing. The search page initially shows the 12 most common
+tags. Use **Filter tags** to find a tag by name or expand the full list. Each
 post counts once per tag across all language editions, ignoring letter case.

@@ -37,5 +37,4 @@ export function getSearchTopics(): SearchTopic[] {
   }
   return Array.from(topics.values())
     .sort((a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label, 'en'))
-    .slice(0, 12)
 }
