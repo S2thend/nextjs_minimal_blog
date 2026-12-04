@@ -9,10 +9,11 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
 import PageChat from './components/page-chat/launcher'
 import { baseUrl } from './sitemap'
-import { GOOGLE, title, description, locale, siteName, type } from '../blog.config'
+import { AVATAR, GOOGLE, title, description, locale, siteName, type } from '../blog.config'
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
+  icons: { icon: AVATAR },
   title: {
     default: title,
     template: '%s | Borui\'s Blog',
