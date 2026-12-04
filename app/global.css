@@ -100,11 +100,12 @@ html {
 
 .post-diagram {
   margin: 1.25rem 0;
-  overflow-x: auto;
 }
 
-.post-diagram svg {
+.post-diagram > div > svg {
   display: block;
+  max-width: 100%;
+  height: auto;
   margin-inline: auto;
 }
 

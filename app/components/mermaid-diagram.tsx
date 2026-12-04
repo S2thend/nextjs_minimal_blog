@@ -12,7 +12,7 @@ function diagramConfig(dark: boolean): MermaidConfig {
   const text = dark ? '#edf4f0' : '#182d25'
   const line = dark ? '#abc7b9' : '#476455'
   const surface = dark ? '#202422' : '#ffffff'
-  const naturalSize = { useMaxWidth: false }
+  const responsiveSize = { useMaxWidth: true }
   return {
     startOnLoad: false,
     securityLevel: 'strict',
@@ -29,8 +29,8 @@ function diagramConfig(dark: boolean): MermaidConfig {
       attributeBackgroundColorOdd: dark ? '#32483d' : '#e3f1e9',
       attributeBackgroundColorEven: dark ? '#293831' : '#f2f5f3',
     },
-    flowchart: naturalSize, sequence: naturalSize, class: naturalSize,
-    er: naturalSize, block: naturalSize,
+    flowchart: responsiveSize, sequence: responsiveSize, class: responsiveSize,
+    er: responsiveSize, block: responsiveSize,
   }
 }
 
