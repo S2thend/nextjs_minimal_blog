@@ -1,4 +1,5 @@
 import type { Element, Root, RootContent } from 'hast'
+import { resolveMarkdownPostLink } from './article-references'
 
 const heading = 'font-weight:650;line-height:1.45;color:#202124;'
 const cell = 'border:1px solid #d7dde0;padding:6px 8px;vertical-align:top;white-space:normal;overflow-wrap:anywhere;'
@@ -30,12 +31,15 @@ const styles: Record<string, string> = {
 }
 
 // Keep essential styles on the selected HTML fragment when it is pasted elsewhere.
-export function articleStyle() {
+export function articleStyle(links?: { postUrls: ReadonlyMap<string, string>, siteUrl: string }) {
   return (tree: Root) => {
     function visit(node: RootContent, parent?: Element) {
       if (node.type !== 'element') return
       const classes = node.properties.className
       if (Array.isArray(classes) && classes.some(c => c === 'katex' || c === 'katex-display')) return
+      if (links && node.tagName === 'a' && typeof node.properties.href === 'string') {
+        node.properties.href = resolveMarkdownPostLink(node.properties.href, links.postUrls, links.siteUrl)
+      }
       if (node.tagName === 'img' && typeof node.properties.src === 'string') {
         node.properties.src = node.properties.src.replace(/^(?:\.\.?\/)*assets\/images\//, '/assets/images/')
       }

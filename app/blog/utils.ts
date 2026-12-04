@@ -51,6 +51,7 @@ function getMDXData(dir) {
 
     return {
       metadata,
+      stem,
       slug,
       href: `/blog/${encodeURIComponent(slug)}`,
       format: path.extname(file) === '.mdx' ? 'mdx' : 'md',
@@ -63,8 +64,7 @@ export function getBlogPosts() {
   return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts'))
 }
 
-export function getPostByRouteSlug(segment: string) {
-  const posts = getBlogPosts()
+export function getPostByRouteSlug(segment: string, posts = getBlogPosts()) {
   try {
     const slug = decodeURIComponent(segment).normalize('NFC')
     return posts.find((entry) => entry.slug === slug)

@@ -10,6 +10,7 @@ import remarkGfm from 'remark-gfm'
 import 'katex/dist/katex.min.css'
 import rehypeKatex from 'rehype-katex'
 import { articleStyle } from 'app/components/article-style'
+import { markdownHtmlImages } from 'app/components/article-references'
 import {NAME,siteName} from '../../../blog.config'
 
 export async function generateStaticParams() {
@@ -65,7 +66,8 @@ export async function generateMetadata({ params }: PostPageProps) {
 
 export default async function Blog({ params }: PostPageProps) {
   const { slug } = await params
-  let post = getPostByRouteSlug(slug)
+  const posts = getBlogPosts()
+  const post = getPostByRouteSlug(slug, posts)
 
   if (!post) {
     notFound()
@@ -78,7 +80,11 @@ export default async function Blog({ params }: PostPageProps) {
     // https://mdxjs.com/packages/mdx/#compilefile-options
     mdxOptions: {
       remarkPlugins: [remarkGfm, remarkMath],
-      rehypePlugins: [rehypeKatex, articleStyle],
+      remarkRehypeOptions: { handlers: { html: markdownHtmlImages } },
+      rehypePlugins: [rehypeKatex, [articleStyle, {
+        postUrls: new Map(posts.map(({ stem, href }) => [stem, href])),
+        siteUrl: baseUrl,
+      }]],
       format: post.format,
     },
     // Indicates whether or not to parse the frontmatter from the MDX source
