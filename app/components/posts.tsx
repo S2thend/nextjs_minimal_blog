@@ -24,13 +24,16 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
                   className="text-orange-500 dark:text-pink-300 tracking-tight font-bold no-underline after:absolute after:inset-0">
                   {post.metadata.title}
                 </Link>
-                {translations.map(version => (
-                  <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
-                    aria-label={`[${version.language}] ${version.post.metadata.title}`}
-                    className="relative ml-2 inline-block text-sm no-underline">
-                    [{version.language}]
-                  </Link>
-                ))}
+                {translations.map(version => {
+                  const label = version.language === 'zh' ? '[中]' : `[${version.language}]`
+                  return (
+                    <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
+                      aria-label={`${label} ${version.post.metadata.title}`}
+                      className="relative ml-2 inline-block text-sm no-underline">
+                      {label}
+                    </Link>
+                  )
+                })}
               </p>
               <p className="text-neutral-600 dark:text-neutral-400 tabular-nums">
                 {formatDate(post.publishedOn)}
