@@ -40,3 +40,10 @@ pnpm dev
 ```
 
 Deploy it to the cloud with [Vercel](https://vercel.com/templates) ([Documentation](https://nextjs.org/docs/app/building-your-application/deploying)).
+
+## Post search
+
+Run `npm run build` to export the site and build the bilingual full-text index.
+Deploy the entire `out/` folder, including `pagefind/`, on a static host that
+serves extensionless page URLs. The same generated index is available at
+`/search` during `npm run dev`; rebuild after editing posts to refresh it.

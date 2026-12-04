@@ -104,7 +104,7 @@ export default async function Blog({ params }: PostPageProps) {
   `
 
   return (
-    <section>
+    <section data-pagefind-body>
       <link href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" rel="stylesheet"></link>
       <script
         type="application/ld+json"
@@ -128,19 +128,19 @@ export default async function Blog({ params }: PostPageProps) {
           }),
         }}
       />
-      <h1 className="title font-semibold text-2xl tracking-tighter">
+      <h1 data-pagefind-meta="title" data-pagefind-weight="10" className="title font-semibold text-2xl tracking-tighter">
         {post.metadata.title}
       </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm">
+      <div data-pagefind-ignore className="flex justify-between items-center mt-2 mb-8 text-sm">
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:(post.metadata.date.split(" ")[0]+"T"+post.metadata.date.split(" ")[1]))}
         </p>
       </div>
       <article className="prose">
-        <code>
-          {copyright}
-        </code>
-        <CustomMDX source={texRef}/>
+        <div data-pagefind-ignore>
+          <code>{copyright}</code>
+          <CustomMDX source={texRef}/>
+        </div>
         <CustomMDX source={post.content} options={options}/>
       </article>
     </section>
