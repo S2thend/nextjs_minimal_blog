@@ -1,7 +1,10 @@
 'use client'
 
 import Script from 'next/script'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { EditionLinks } from 'app/components/edition-links'
+import type { SearchTopic } from './topics'
 
 declare global {
   interface Window {
@@ -13,10 +16,11 @@ declare global {
   }
 }
 
-export default function SearchBox() {
+export default function SearchBox({ topics }: { topics: SearchTopic[] }) {
   const container = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<SearchTopic | null>(null)
 
   useEffect(() => {
     if (!ready || !container.current) return
@@ -31,7 +35,39 @@ export default function SearchBox() {
   return (
     <>
       <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-      <div id="post-search" ref={container} />
+      <div id="post-search">
+        <div ref={container} onInputCapture={() => setSelected(null)} />
+        {topics.length > 0 && (
+          <section className="search-topics mt-5" aria-labelledby="search-topics-heading">
+            <h2 id="search-topics-heading" className="mb-2 font-semibold">Browse by tag</h2>
+            <div className="flex flex-wrap gap-2">
+              {topics.map(topic => (
+                <button key={topic.label} type="button" aria-pressed={selected === topic}
+                  aria-controls="tag-results" onClick={() => setSelected(selected === topic ? null : topic)}>
+                  {topic.label} · {topic.posts.length}
+                </button>
+              ))}
+            </div>
+            <div id="tag-results">
+              {selected && (
+                <>
+                  <h3 className="mt-6 mb-3 font-semibold" aria-live="polite">
+                    {selected.label} · {selected.posts.length} {selected.posts.length === 1 ? 'post' : 'posts'}
+                  </h3>
+                  <ul className="space-y-3">
+                    {selected.posts.map(post => (
+                      <li key={post.href}>
+                        <Link href={post.href} className="font-medium hover:underline">{post.title}</Link>
+                        <EditionLinks editions={post.editions} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+      </div>
       {failed && <p role="alert">Search could not load. Please try again later.</p>}
       <noscript>Enable JavaScript to search the posts.</noscript>
       <Script src="/pagefind/pagefind-ui.js" onReady={() => setReady(true)} onError={() => setFailed(true)} />

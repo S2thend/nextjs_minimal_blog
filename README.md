@@ -59,3 +59,7 @@ Run `npm run build` to export the site and build the bilingual full-text index.
 Deploy the entire `out/` folder, including `pagefind/`, on a static host that
 serves extensionless page URLs. The same generated index is available at
 `/search` during `npm run dev`; rebuild after editing posts to refresh it.
+
+Add a YAML list such as `tags: [React, Docker]` to post frontmatter to include
+the post in tag browsing. The search page shows the 12 most common tags. Each
+post counts once per tag across all language editions, ignoring letter case.

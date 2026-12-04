@@ -301,6 +301,24 @@ table {
   color: var(--pagefind-ui-text);
 }
 
+#post-search:has(.pagefind-ui__search-input:not(:placeholder-shown)) .search-topics {
+  display: none;
+}
+
+.search-topics button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--pagefind-ui-border);
+  border-radius: 1rem;
+  color: var(--pagefind-ui-text);
+  cursor: pointer;
+}
+
+.search-topics button:hover,
+.search-topics button[aria-pressed='true'] {
+  border-color: var(--pagefind-ui-primary);
+  background: var(--search-highlight);
+}
+
 @media (prefers-color-scheme: dark) {
   #post-search {
     --pagefind-ui-background: #30312e;

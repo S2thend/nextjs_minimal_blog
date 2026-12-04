@@ -26,7 +26,7 @@ function parseFrontmatter(fileContent: string) {
     metadata[key.trim() as keyof Metadata] = value
   })
 
-  return { metadata: metadata as Metadata, content }
+  return { metadata: metadata as Metadata, content, frontmatter: frontMatterBlock }
 }
 
 function getMDXFiles(dir) {
@@ -51,7 +51,7 @@ function getMDXData(dir) {
   let mdxFiles = getMDXFiles(dir)
   const filesBySlug = new Map<string, string>()
   return mdxFiles.map((file) => {
-    let { metadata, content } = readMDXFile(path.join(dir, file))
+    let { metadata, content, frontmatter } = readMDXFile(path.join(dir, file))
     // Static hosts decode URL segments before looking up files. Keep reserved
     // delimiters out of the on-disk route name, including the escape marker.
     const stem = path.basename(file, path.extname(file)).normalize('NFC')
@@ -65,6 +65,7 @@ function getMDXData(dir) {
 
     return {
       metadata,
+      frontmatter,
       publishedOn,
       modifiedOn,
       stem,

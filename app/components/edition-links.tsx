@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import type { PostEdition } from 'app/blog/utils'
+export type EditionLink = { language: string, post: { slug: string, href: string, metadata: { title: string } } }
 
-export function EditionLinks({ editions }: { editions: PostEdition[] }) {
+export function EditionLinks({ editions }: { editions: EditionLink[] }) {
   return editions.map(({ language, post }) => {
     const label = language === 'zh' ? '中' : language || post.metadata.title
     return (
