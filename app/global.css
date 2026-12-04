@@ -68,6 +68,19 @@ html {
   @apply px-1 py-0.5 rounded-lg;
 }
 
+.post-diagram {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  background: #fff;
+  color: #202124;
+  color-scheme: light;
+}
+
+.post-diagram svg {
+  display: block;
+  margin-inline: auto;
+}
+
 .prose pre code {
   @apply p-0;
   border: initial;

@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { isValidElement, type ComponentProps, type ReactNode } from 'react'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { highlight } from 'sugar-high'
 import { headingIds } from './heading-ids'
+import { MermaidDiagram } from './mermaid-diagram'
 
 function Table({ data }) {
   let headers = data.headers.map((header, index) => (
@@ -54,6 +56,16 @@ const tokenColors: Record<string, string> = {
   property: '#8a4c00', entity: '#8a4c00',
 }
 
+function Pre({ children, ...props }: ComponentProps<'pre'>) {
+  if (isValidElement<{ className?: string; children?: ReactNode }>(children)) {
+    const { className, children: source } = children.props
+    if (className?.split(/\s+/).includes('language-mermaid') && typeof source === 'string') {
+      return <MermaidDiagram key={source} source={source} />
+    }
+  }
+  return <pre {...props}>{children}</pre>
+}
+
 function Code({ children, ...props }) {
   const highlighted = highlight(children)
   const codeHTML = props.style
@@ -66,6 +78,7 @@ function Code({ children, ...props }) {
 const components = {
   Image: RoundedImage,
   a: CustomLink,
+  pre: Pre,
   code: Code,
   Table,
 }
