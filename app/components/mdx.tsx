@@ -70,7 +70,7 @@ function Code({ children, ...props }) {
   const highlighted = highlight(children)
   const codeHTML = props.style
     ? highlighted.replace(/style="color: var\(--sh-([a-z]+)\)"/g,
-        (_, token) => `style="color:${tokenColors[token] ?? '#27303a'}"`)
+        (_, token) => `style="color:var(--post-token-${token}, ${tokenColors[token] ?? '#27303a'})"`)
     : highlighted
   return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
 }

@@ -36,6 +36,11 @@ export function CitableArticle({ children, attribution }: ArticleProps) {
       }
       const container = document.createElement('div')
       container.appendChild(fragment)
+      // WeChat receives literal light colors even when the reader uses dark mode.
+      for (const element of container.querySelectorAll('[style*="--post-"]')) {
+        const style = element.getAttribute('style')!
+        element.setAttribute('style', style.replace(/var\(--post-[\w-]+,\s*(#[\da-f]+)\)/gi, '$1'))
+      }
       for (const link of container.querySelectorAll<HTMLAnchorElement>('a[href]')) {
         link.setAttribute('href', link.href)
       }

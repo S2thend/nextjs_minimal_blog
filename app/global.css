@@ -68,12 +68,39 @@ html {
   @apply px-1 py-0.5 rounded-lg;
 }
 
+.post-page {
+  background: var(--post-surface, #fff);
+  color: var(--post-text, #303438);
+}
+
+@media (prefers-color-scheme: dark) {
+  .post-page {
+    --post-surface: #202422;
+    --post-text: #e4e9e6;
+    --post-heading: #f4f7f5;
+    --post-muted: #b5c1ba;
+    --post-link: #9acdf5;
+    --post-border: #58675f;
+    --post-accent: #84b5a1;
+    --post-quote: #293831;
+    --post-code-bg: #171c19;
+    --post-code: #e0e9e4;
+    --post-table-head: #303c35;
+    --post-token-class: #9acdf5;
+    --post-token-identifier: var(--post-code);
+    --post-token-sign: var(--post-muted);
+    --post-token-string: #95d7bb;
+    --post-token-keyword: #ffacd1;
+    --post-token-comment: var(--post-muted);
+    --post-token-jsxliterals: #d5b3ef;
+    --post-token-property: #f5c38c;
+    --post-token-entity: var(--post-token-property);
+  }
+}
+
 .post-diagram {
   margin: 1.25rem 0;
   overflow-x: auto;
-  background: #fff;
-  color: #202124;
-  color-scheme: light;
 }
 
 .post-diagram svg {
@@ -96,7 +123,7 @@ html {
   @apply m-0;
 }
 
-.prose p {
+.prose p:not(.post-diagram *) {
   @apply my-4 text-neutral-800 dark:text-neutral-200;
 }
 

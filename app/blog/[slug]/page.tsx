@@ -108,8 +108,8 @@ ${attribution} ${articleUrl}`
   const texRef = ['```', fields, `  url = {${articleUrl}}`, '}', '```'].join('\n')
 
   return (
-    <section data-pagefind-body style={{
-      backgroundColor: '#fff', color: '#303438', padding: '20px 16px',
+    <section data-pagefind-body className="post-page" style={{
+      padding: '20px 16px',
       fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
       lineHeight: 1.8, overflowWrap: 'anywhere',
     }}>
@@ -139,7 +139,7 @@ ${attribution} ${articleUrl}`
         {post.metadata.title}
       </h1>
       <div data-pagefind-ignore className="mt-2 mb-8 text-sm">
-        <p style={{ fontSize: 14, color: '#59636a' }}>
+        <p style={{ fontSize: 14, color: 'var(--post-muted, #59636a)' }}>
           {formatDate(published)}
         </p>
         <CiteButton attribution={attribution} bibtexFields={fields} />
@@ -147,7 +147,7 @@ ${attribution} ${articleUrl}`
       <CitableArticle attribution={attribution}>
         <CustomMDX source={post.content} options={options}/>
       </CitableArticle>
-      <footer data-pagefind-ignore style={{ borderTop: '1px solid #d7dde0', marginTop: 28, paddingTop: 12, fontSize: 14 }}>
+      <footer data-pagefind-ignore style={{ borderTop: '1px solid var(--post-border, #d7dde0)', marginTop: 28, paddingTop: 12, fontSize: 14 }}>
         <p style={{ whiteSpace: 'pre-line' }}>{copyright.trim()}</p>
         <CustomMDX source={texRef} options={{ mdxOptions: { rehypePlugins: [articleStyle] } }} />
       </footer>
