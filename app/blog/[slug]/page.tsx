@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
 import { CiteButton } from 'app/components/cite-button'
 import { CitableArticle } from 'app/components/citable-article'
-import { formatDate, getBlogPosts, getPostByRouteSlug } from 'app/blog/utils'
+import { EditionLinks } from 'app/components/edition-links'
+import { formatDate, getBlogPosts, getOtherPostEditions, getPostByRouteSlug } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
@@ -90,6 +91,7 @@ export default async function Blog({ params }: PostPageProps) {
     parseFrontmatter: false,
   }
 
+  const otherEditions = getOtherPostEditions(post.slug, posts)
   const published = post.publishedOn
   const year = published.slice(0, 4)
   const attribution = `${NAME} (${published}). ${post.metadata.title}.`
@@ -139,9 +141,16 @@ ${attribution} ${articleUrl}`
         {post.metadata.title}
       </h1>
       <div data-pagefind-ignore className="mt-2 mb-8 text-sm">
-        <p style={{ fontSize: 14, color: 'var(--post-muted, #59636a)' }}>
-          {formatDate(published)}
-        </p>
+        <div className="flex flex-wrap items-baseline">
+          <p style={{ fontSize: 14, color: 'var(--post-muted, #59636a)' }}>
+            {formatDate(published)}
+          </p>
+          {otherEditions.length > 0 && (
+            <nav aria-label="Article languages">
+              <EditionLinks editions={otherEditions} />
+            </nav>
+          )}
+        </div>
         <CiteButton attribution={attribution} bibtexFields={fields} />
       </div>
       <CitableArticle attribution={attribution}>

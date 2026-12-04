@@ -81,10 +81,10 @@ export function getBlogPosts() {
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.slug.localeCompare(b.slug, 'en'))
 }
 
-export function getBlogPostGroups() {
-  const posts = getBlogPosts()
-  type Version = { post: (typeof posts)[number], language: string, isTranslation: boolean }
-  const groups = new Map<string, Version[]>()
+export type PostEdition = { post: ReturnType<typeof getBlogPosts>[number], language: string, isTranslation: boolean }
+
+export function getBlogPostGroups(posts = getBlogPosts()) {
+  const groups = new Map<string, PostEdition[]>()
 
   for (const post of posts) {
     const suffix = post.stem.match(/-([a-z]{2,3})trans$/)
@@ -104,6 +104,16 @@ export function getBlogPostGroups() {
     const primary = candidates.find(version => version.language === 'en') ?? candidates[0]
     return { primary, translations: versions.filter(version => version !== primary) }
   })
+}
+
+export function getOtherPostEditions(slug: string, posts: ReturnType<typeof getBlogPosts>) {
+  for (const { primary, translations } of getBlogPostGroups(posts)) {
+    if (primary.post.slug === slug) return translations
+    if (translations.some(version => version.post.slug === slug)) {
+      return [primary, ...translations.filter(version => version.post.slug !== slug)]
+    }
+  }
+  return []
 }
 
 export function getPostByRouteSlug(segment: string, posts = getBlogPosts()) {
