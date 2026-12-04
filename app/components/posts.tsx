@@ -17,17 +17,17 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
           .map(({ primary: { post, language }, translations }) => (
             <div
               key={post.slug}
-              className="relative mb-4 flex flex-col md:flex-row md:gap-x-2"
+              className="relative mb-4 flex flex-col md:flex-row md:gap-x-2 motion-safe:transition-transform motion-safe:ease-in-out motion-safe:hover:scale-105"
             >
               <p>
                 <Link href={post.href} hrefLang={language || undefined}
-                  className="text-orange-500 dark:text-pink-300 tracking-tight font-bold hover:underline after:absolute after:inset-0">
+                  className="text-orange-500 dark:text-pink-300 tracking-tight font-bold no-underline after:absolute after:inset-0">
                   {post.metadata.title}
                 </Link>
                 {translations.map(version => (
                   <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
                     aria-label={`[${version.language}] ${version.post.metadata.title}`}
-                    className="relative ml-2 inline-block text-sm underline underline-offset-2">
+                    className="relative ml-2 inline-block text-sm no-underline">
                     [{version.language}]
                   </Link>
                 ))}
