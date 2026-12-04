@@ -150,10 +150,12 @@ table {
 }
 
 .site-nav {
+  --nav-link-padding: clamp(6px, 1vw, 12px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
+  margin-inline-start: calc(-1 * var(--nav-link-padding));
   margin-bottom: clamp(24px, 5vw, 48px);
 }
 
@@ -163,7 +165,7 @@ table {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding-inline: clamp(6px, 1vw, 12px);
+  padding-inline: var(--nav-link-padding);
   font-size: 1.0625rem;
   font-weight: 600;
 }
