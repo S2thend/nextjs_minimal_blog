@@ -28,7 +28,7 @@ function parseFrontmatter(fileContent: string) {
 }
 
 function getMDXFiles(dir) {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx' || '.md')
+  return fs.readdirSync(dir).filter((file) => /\.mdx?$/.test(file))
 }
 
 function readMDXFile(filePath) {
@@ -45,6 +45,7 @@ function getMDXData(dir) {
     return {
       metadata,
       slug,
+      format: path.extname(file) === '.mdx' ? 'mdx' : 'md',
       content,
     }
   })

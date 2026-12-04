@@ -14,8 +14,11 @@ export async function generateStaticParams() {
   }))
 }
 
-export function generateMetadata({ params }) {
-  let post = getBlogPosts().find((post) => post.slug === params.slug)
+type PostPageProps = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: PostPageProps) {
+  const { slug } = await params
+  let post = getBlogPosts().find((post) => post.slug === slug)
   if (!post) {
     return
   }
@@ -54,8 +57,9 @@ export function generateMetadata({ params }) {
   }
 }
 
-export default function Blog({ params }) {
-  let post = getBlogPosts().find((post) => post.slug === params.slug)
+export default async function Blog({ params }: PostPageProps) {
+  const { slug } = await params
+  let post = getBlogPosts().find((post) => post.slug === slug)
 
   if (!post) {
     notFound()
@@ -69,7 +73,7 @@ export default function Blog({ params }) {
     mdxOptions: {
       remarkPlugins: [remarkMath],
       rehypePlugins: [rehypeKatex],
-      format: 'mdx',
+      format: post.format,
     },
     // Indicates whether or not to parse the frontmatter from the MDX source
     parseFrontmatter: false,

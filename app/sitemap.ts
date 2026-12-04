@@ -1,6 +1,8 @@
 import { getBlogPosts } from 'app/blog/utils'
 import { BASEURL } from '../blog.config'
 
+export const dynamic = 'force-static'
+
 export const baseUrl = BASEURL
 
 export default async function sitemap() {
