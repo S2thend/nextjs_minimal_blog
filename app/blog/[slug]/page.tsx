@@ -3,7 +3,10 @@ import { CustomMDX } from 'app/components/mdx'
 import { formatDate, getBlogPosts, getPostByRouteSlug } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import remarkMath from 'remark-math'
+import remarkGfm from 'remark-gfm'
+import 'katex/dist/katex.min.css'
 import rehypeKatex from 'rehype-katex'
+import { articleStyle } from 'app/components/article-style'
 import {NAME,siteName} from '../../../blog.config'
 
 export async function generateStaticParams() {
@@ -71,8 +74,8 @@ export default async function Blog({ params }: PostPageProps) {
     // MDX's available options, see the MDX docs for more info.
     // https://mdxjs.com/packages/mdx/#compilefile-options
     mdxOptions: {
-      remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      remarkPlugins: [remarkGfm, remarkMath],
+      rehypePlugins: [rehypeKatex, articleStyle],
       format: post.format,
     },
     // Indicates whether or not to parse the frontmatter from the MDX source
@@ -104,8 +107,11 @@ export default async function Blog({ params }: PostPageProps) {
   `
 
   return (
-    <section data-pagefind-body>
-      <link href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" rel="stylesheet"></link>
+    <section data-pagefind-body style={{
+      backgroundColor: '#fff', color: '#303438', padding: '20px 16px',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+      lineHeight: 1.8, overflowWrap: 'anywhere',
+    }}>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -128,21 +134,21 @@ export default async function Blog({ params }: PostPageProps) {
           }),
         }}
       />
-      <h1 data-pagefind-meta="title" data-pagefind-weight="10" className="title font-semibold text-2xl tracking-tighter">
+      <h1 data-pagefind-meta="title" data-pagefind-weight="10" className="title" style={{ fontSize: 26, lineHeight: 1.4, fontWeight: 650, marginBottom: 10 }}>
         {post.metadata.title}
       </h1>
       <div data-pagefind-ignore className="flex justify-between items-center mt-2 mb-8 text-sm">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p style={{ fontSize: 14, color: '#59636a' }}>
           {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:(post.metadata.date.split(" ")[0]+"T"+post.metadata.date.split(" ")[1]))}
         </p>
       </div>
       <article className="prose">
-        <div data-pagefind-ignore>
-          <code>{copyright}</code>
-          <CustomMDX source={texRef}/>
-        </div>
         <CustomMDX source={post.content} options={options}/>
       </article>
+      <footer data-pagefind-ignore style={{ borderTop: '1px solid #d7dde0', marginTop: 28, paddingTop: 12, fontSize: 14 }}>
+        <p style={{ whiteSpace: 'pre-line' }}>{copyright.trim()}</p>
+        <CustomMDX source={texRef} options={{ mdxOptions: { rehypePlugins: [articleStyle] } }} />
+      </footer>
     </section>
   )
 }

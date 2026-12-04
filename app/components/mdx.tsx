@@ -48,8 +48,18 @@ function RoundedImage(props) {
   return <Image alt={props.alt} className="rounded-lg" {...props} />
 }
 
+const tokenColors: Record<string, string> = {
+  class: '#2d5e9d', identifier: '#354150', sign: '#59636a', string: '#176653',
+  keyword: '#9b2860', comment: '#58666e', jsxliterals: '#733270',
+  property: '#8a4c00', entity: '#8a4c00',
+}
+
 function Code({ children, ...props }) {
-  let codeHTML = highlight(children)
+  const highlighted = highlight(children)
+  const codeHTML = props.style
+    ? highlighted.replace(/style="color: var\(--sh-([a-z]+)\)"/g,
+        (_, token) => `style="color:${tokenColors[token] ?? '#27303a'}"`)
+    : highlighted
   return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
 }
 

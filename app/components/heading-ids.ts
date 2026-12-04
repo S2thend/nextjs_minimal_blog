@@ -11,7 +11,7 @@ export function headingIds() {
     const used = new Set<string>()
     function visit(node: RootContent) {
       if (node.type !== 'element') return
-      if (/^h[1-6]$/.test(node.tagName)) {
+      if (/^h[1-6]$/.test(node.tagName) && !node.properties.id) {
         const base = textContent(node).normalize('NFC').trim().toLowerCase()
           .replace(/&/g, 'and').replace(/[^\p{L}\p{N}\p{M}_\s-]/gu, '')
           .replace(/[\s-]+/g, '-') || 'section'
