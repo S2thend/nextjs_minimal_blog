@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: PostPageProps) {
 
   let {
     title,
-    publishedAt: publishedTime,
     summary: description,
     image,
   } = post.metadata
@@ -47,7 +46,7 @@ export async function generateMetadata({ params }: PostPageProps) {
       title,
       description,
       type: 'article',
-      publishedTime,
+      publishedTime: post.publishedOn,
       url: `${baseUrl}${post.href}`,
       images: [
         {
@@ -91,7 +90,7 @@ export default async function Blog({ params }: PostPageProps) {
     parseFrontmatter: false,
   }
 
-  const published = (post.metadata.publishedAt || post.metadata.date).split(/[T ]/)[0]
+  const published = post.publishedOn
   const year = published.slice(0, 4)
   const attribution = `${NAME} (${published}). ${post.metadata.title}.`
   const articleUrl = `${baseUrl}${post.href}`
@@ -122,8 +121,8 @@ ${attribution} ${articleUrl}`
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
             headline: post.metadata.title,
-            datePublished: post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date,
-            dateModified: post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date,
+            datePublished: published,
+            dateModified: post.modifiedOn,
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${baseUrl}${post.metadata.image}`
@@ -141,7 +140,7 @@ ${attribution} ${articleUrl}`
       </h1>
       <div data-pagefind-ignore className="mt-2 mb-8 text-sm">
         <p style={{ fontSize: 14, color: '#59636a' }}>
-          {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:(post.metadata.date.split(" ")[0]+"T"+post.metadata.date.split(" ")[1]))}
+          {formatDate(published)}
         </p>
         <CiteButton attribution={attribution} bibtexFields={fields} />
       </div>

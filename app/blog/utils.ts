@@ -5,6 +5,7 @@ type Metadata = {
   title: string
   publishedAt: string
   date: string
+  last_modified_at?: string
   summary: string
   image?: string
 }
@@ -36,6 +37,15 @@ function readMDXFile(filePath) {
   return parseFrontmatter(rawContent)
 }
 
+function calendarDate(value: string | undefined) {
+  const match = value?.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?=$|[-T\s])/)
+  if (!match) return undefined
+  const [, year, month, day] = match
+  const date = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
+  const parsed = new Date(date)
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().startsWith(date) ? date : undefined
+}
+
 function getMDXData(dir) {
   let mdxFiles = getMDXFiles(dir)
   const filesBySlug = new Map<string, string>()
@@ -44,6 +54,9 @@ function getMDXData(dir) {
     // Static hosts decode URL segments before looking up files. Keep reserved
     // delimiters out of the on-disk route name, including the escape marker.
     const stem = path.basename(file, path.extname(file)).normalize('NFC')
+    const publishedOn = calendarDate(stem) ?? calendarDate(metadata.publishedAt) ?? calendarDate(metadata.date)
+    if (!publishedOn) throw new Error(`Cannot determine publication date for ${file}`)
+    const modifiedOn = calendarDate(metadata.last_modified_at) ?? publishedOn
     const slug = stem.replace(/[~%?#\\]/g, (char) => '~' + char.charCodeAt(0).toString(16))
     const previous = filesBySlug.get(slug)
     if (previous) throw new Error(`Duplicate post URL for ${previous} and ${file}`)
@@ -51,6 +64,8 @@ function getMDXData(dir) {
 
     return {
       metadata,
+      publishedOn,
+      modifiedOn,
       stem,
       slug,
       href: `/blog/${encodeURIComponent(slug)}`,
@@ -62,6 +77,7 @@ function getMDXData(dir) {
 
 export function getBlogPosts() {
   return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts'))
+    .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.slug.localeCompare(b.slug, 'en'))
 }
 
 export function getPostByRouteSlug(segment: string, posts = getBlogPosts()) {
@@ -73,38 +89,10 @@ export function getPostByRouteSlug(segment: string, posts = getBlogPosts()) {
   }
 }
 
-export function formatDate(date: string, includeRelative = false) {
-  let currentDate = new Date()
-  if (!date.includes('T')) {
-    date = `${date}T00:00:00`
-  }
-  let targetDate = new Date(date)
+const displayDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+})
 
-  let yearsAgo = currentDate.getFullYear() - targetDate.getFullYear()
-  let monthsAgo = currentDate.getMonth() - targetDate.getMonth()
-  let daysAgo = currentDate.getDate() - targetDate.getDate()
-
-  let formattedDate = ''
-
-  if (yearsAgo > 0) {
-    formattedDate = `${yearsAgo}y ago`
-  } else if (monthsAgo > 0) {
-    formattedDate = `${monthsAgo}mo ago`
-  } else if (daysAgo > 0) {
-    formattedDate = `${daysAgo}d ago`
-  } else {
-    formattedDate = 'Today'
-  }
-
-  let fullDate = targetDate.toLocaleString('en-us', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
-
-  if (!includeRelative) {
-    return fullDate
-  }
-
-  return `${fullDate} (${formattedDate})`
+export function formatDate(date: string) {
+  return displayDate.format(new Date(date))
 }

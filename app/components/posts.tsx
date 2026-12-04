@@ -13,14 +13,6 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
       <p className="mb-4 dark:text-gray-300">Page {pageNumber}</p>
       <div className="my-8">
         {allBlogs
-          .sort((a, b) => {
-            if (
-              new Date(a.metadata.publishedAt?a.metadata.publishedAt:a.metadata.date.split(" ")[0]) > new Date(b.metadata.publishedAt?b.metadata.publishedAt:b.metadata.date.split(" ")[0])
-            ) {
-              return -1
-            }
-            return 1
-          })
           .slice(start, end)
           .map((post) => (
             <Link
@@ -33,7 +25,7 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
                   {post.metadata.title}
                 </p>
                 <p className="text-neutral-600 dark:text-neutral-400 w-90 tabular-nums">
-                  {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date.split(" ")[0], false)}
+                  {formatDate(post.publishedOn)}
                 </p>
               </div>
             </Link>

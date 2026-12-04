@@ -8,7 +8,7 @@ export const baseUrl = BASEURL
 export default async function sitemap() {
   let blogs = getBlogPosts().map((post) => ({
     url: `${baseUrl}${post.href}`,
-    lastModified: post.metadata.publishedAt,
+    lastModified: post.modifiedOn,
   }))
 
   let routes = ['', '/blog'].map((route) => ({
