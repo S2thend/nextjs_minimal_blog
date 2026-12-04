@@ -31,7 +31,7 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
                   return (
                     <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
                       aria-label={`[${label}] ${version.post.metadata.title}`}
-                      className="relative ml-2 inline-block rounded px-1 text-sm no-underline hover:bg-neutral-200 focus-visible:bg-neutral-200 dark:hover:bg-neutral-700 dark:focus-visible:bg-neutral-700">
+                      className="relative ml-2 inline-block rounded px-1 text-sm no-underline motion-safe:transition-transform motion-safe:ease-in-out motion-safe:hover:scale-105 hover:bg-neutral-200 focus-visible:bg-neutral-200 dark:hover:bg-neutral-700 dark:focus-visible:bg-neutral-700">
                       [<span className="underline underline-offset-2">{label}</span>]
                     </Link>
                   )
