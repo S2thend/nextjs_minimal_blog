@@ -1,18 +1,13 @@
 import { BlogPosts } from 'app/components/posts'
-import { getBlogPosts } from 'app/blog/utils'
+import { getBlogPostGroups } from 'app/blog/utils'
 import { PAGINATION_PER_PAGE } from 'blog.config'
 
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  let posts = getBlogPosts()
-
-  let entries = PAGINATION_PER_PAGE
-
-  let pagination = posts.length%entries==0?Math.floor(posts.length/entries):Math.floor(posts.length/entries)+1
-
-  return Array.from({ length: pagination }, (_, index) => index + 1).map((id) => ({
-    slug: id.toString(),
+  const pageCount = Math.ceil(getBlogPostGroups().length / PAGINATION_PER_PAGE)
+  return Array.from({ length: pageCount }, (_, index) => ({
+    slug: String(index + 1),
   }))
 }
 

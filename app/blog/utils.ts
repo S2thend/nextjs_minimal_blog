@@ -8,6 +8,7 @@ type Metadata = {
   last_modified_at?: string
   summary: string
   image?: string
+  lang?: string
 }
 
 function parseFrontmatter(fileContent: string) {
@@ -78,6 +79,31 @@ function getMDXData(dir) {
 export function getBlogPosts() {
   return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts'))
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.slug.localeCompare(b.slug, 'en'))
+}
+
+export function getBlogPostGroups() {
+  const posts = getBlogPosts()
+  type Version = { post: (typeof posts)[number], language: string, isTranslation: boolean }
+  const groups = new Map<string, Version[]>()
+
+  for (const post of posts) {
+    const suffix = post.stem.match(/-([a-z]{2,3})trans$/)
+    const originalStem = suffix ? post.stem.slice(0, -suffix[0].length) : post.stem
+    const match = originalStem.match(/^(\d{4}-\d{1,2}-\d{1,2})-([a-z]{2,3})-(.+)$/)
+    const key = match ? `${match[1]}\0${match[3]}` : originalStem
+    const language = suffix?.[1] ?? match?.[2] ?? post.metadata.lang ?? ''
+    const version = { post, language, isTranslation: Boolean(suffix) }
+    const group = groups.get(key)
+    if (group) group.push(version)
+    else groups.set(key, [version])
+  }
+
+  return Array.from(groups.values(), versions => {
+    const originals = versions.filter(version => !version.isTranslation)
+    const candidates = originals.length ? originals : versions
+    const primary = candidates.find(version => version.language === 'en') ?? candidates[0]
+    return { primary, translations: versions.filter(version => version !== primary) }
+  })
 }
 
 export function getPostByRouteSlug(segment: string, posts = getBlogPosts()) {

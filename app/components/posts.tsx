@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { formatDate, getBlogPosts } from 'app/blog/utils'
+import { formatDate, getBlogPostGroups } from 'app/blog/utils'
 import { PAGINATION_PER_PAGE } from 'blog.config'
 
 export function BlogPosts({ pageNumber }: { pageNumber: number }) {
-  const allBlogs = getBlogPosts()
-  const total = allBlogs.length
+  const groups = getBlogPostGroups()
+  const total = groups.length
   const start = (pageNumber - 1) * PAGINATION_PER_PAGE
   const end = Math.min(start + PAGINATION_PER_PAGE, total)
 
@@ -12,23 +12,30 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
     <>
       <p className="mb-4 dark:text-gray-300">Page {pageNumber}</p>
       <div className="my-8">
-        {allBlogs
+        {groups
           .slice(start, end)
-          .map((post) => (
-            <Link
+          .map(({ primary: { post, language }, translations }) => (
+            <div
               key={post.slug}
-              className="flex flex-col space-y-1 mb-4 hover:scale-105 transition ease-in-out"
-              href={post.href}
+              className="relative mb-4 flex flex-col md:flex-row md:gap-x-2"
             >
-              <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
-                <p className="text-orange-500 dark:text-pink-300 tracking-tight font-bold">
+              <p>
+                <Link href={post.href} hrefLang={language || undefined}
+                  className="text-orange-500 dark:text-pink-300 tracking-tight font-bold hover:underline after:absolute after:inset-0">
                   {post.metadata.title}
-                </p>
-                <p className="text-neutral-600 dark:text-neutral-400 w-90 tabular-nums">
-                  {formatDate(post.publishedOn)}
-                </p>
-              </div>
-            </Link>
+                </Link>
+                {translations.map(version => (
+                  <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
+                    aria-label={`[${version.language}] ${version.post.metadata.title}`}
+                    className="relative ml-2 inline-block text-sm underline underline-offset-2">
+                    [{version.language}]
+                  </Link>
+                ))}
+              </p>
+              <p className="text-neutral-600 dark:text-neutral-400 tabular-nums">
+                {formatDate(post.publishedOn)}
+              </p>
+            </div>
           ))}
       </div>
       <div className="flex flex-col items-center">
