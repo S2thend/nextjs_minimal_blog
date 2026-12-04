@@ -8,6 +8,7 @@ export const NAME= 'borui'
 export const REPOSITORY_URL = 'https://github.com/S2thend/nextjs_minimal_blog'
 export const DEPLOY_URL = `https://vercel.com/new/clone?repository-url=${encodeURIComponent(REPOSITORY_URL)}`
 export const PAGINATION_PER_PAGE = 8
+export const CHAT_SYSTEM_PROMPT = ''
 
 // Set only the IDs you want to use. An empty value disables that integration.
 export const GOOGLE = {

@@ -74,5 +74,8 @@ The source menu also offers question-only chat and a multi-request article
 summary. Conversations stay in tab memory, grouped by page. Closing the panel
 cancels an active request.
 
+Set `CHAT_SYSTEM_PROMPT` in `blog.config.ts` to prepend custom instructions
+to chat and summary requests. It defaults to an empty string.
+
 The Clawd icon comes from [LobeHub Icons](https://github.com/lobehub/lobe-icons)
 and the chat uses [AI Horde](https://github.com/Haidra-Org/AI-Horde).
