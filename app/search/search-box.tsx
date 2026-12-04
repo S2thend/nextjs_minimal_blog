@@ -1,6 +1,7 @@
 'use client'
 
 import Script from 'next/script'
+import { observeSearch } from './search-analytics'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { EditionLinks } from 'app/components/edition-links'
@@ -18,7 +19,7 @@ declare global {
   }
 }
 
-export default function SearchBox({ topics }: { topics: SearchTopic[] }) {
+export default function SearchBox({ topics, measurementId }: { topics: SearchTopic[]; measurementId: string }) {
   const container = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -37,8 +38,12 @@ export default function SearchBox({ topics }: { topics: SearchTopic[] }) {
       bundlePath: '/pagefind/',
       showImages: false,
     })
-    return () => search.destroy()
-  }, [ready])
+    const stopTracking = measurementId ? observeSearch(container.current, measurementId) : undefined
+    return () => {
+      stopTracking?.()
+      search.destroy()
+    }
+  }, [ready, measurementId])
 
   return (
     <>
