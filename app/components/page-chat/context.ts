@@ -1,6 +1,6 @@
 export type Passage = { label: string; href: string; text: string }
 export type Turn = { question: string; answer: string; sources: Passage[]; coverage: string; scope: Scope }
-export type Scope = 'page' | 'site' | 'none'
+export type Scope = 'page' | 'site' | 'author' | 'none'
 
 function contentRoot() {
   return document.querySelector<HTMLElement>('main article.prose') ?? document.querySelector('main')

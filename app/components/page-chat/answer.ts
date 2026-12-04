@@ -1,4 +1,4 @@
-import { CHAT_SYSTEM_PROMPT } from 'blog.config'
+import { CHAT_SYSTEM_PROMPT, HOME_CONTENT, NAME } from 'blog.config'
 import { isFollowUp, overview, pageTitle, rankPassages, readPage, searchSite, tokenCost, type Passage, type Scope, type Turn } from './context'
 import { ContextLimitError, generate, getLimits, type Limits } from './horde'
 
@@ -42,7 +42,10 @@ export async function answerQuestion(question: string, scope: Scope, selection: 
   let candidates: Passage[] = []
   let original: Passage[] = []
   const previous = history.at(-1)
-  if (scope !== 'none' && selection && scope === 'page') {
+  if (scope === 'author') {
+    coverage = 'About the author'
+    candidates = [{ label: NAME, href: '/', text: NAME + '\n' + HOME_CONTENT.trim() }]
+  } else if (scope !== 'none' && selection && scope === 'page') {
     coverage = 'Selection'
     candidates = [selection]
   } else if (scope !== 'none' && previous?.scope === scope && previous.sources.length && isFollowUp(question)) {

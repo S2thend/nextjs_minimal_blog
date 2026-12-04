@@ -1,14 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { pageTitle, readSelection, type Scope, type Turn } from './context'
 import { answerQuestion, summarizeAll } from './answer'
 import styles from './chat.module.css'
 
-type Props = { initialRange: Range | null; initialHistory: Turn[]; save: (turns: Turn[]) => void; close: () => void }
+type Props = { initialRange: Range | null; initialHistory: Turn[]; takeStarter: () => string | undefined; save: (turns: Turn[]) => void; close: () => void }
 
-export default function ChatPanel({ initialRange, initialHistory, save, close }: Props) {
+export default function ChatPanel({ initialRange, initialHistory, takeStarter, save, close }: Props) {
   const [history, setHistory] = useState(initialHistory)
   const [selection, setSelection] = useState(() => readSelection(initialRange))
   const [scope, setScope] = useState<Scope | 'summary'>('page')
@@ -27,7 +27,16 @@ export default function ChatPanel({ initialRange, initialHistory, save, close }:
       if (quote?.text) setSelection(quote)
     }
     document.addEventListener('selectionchange', updateSelection)
+    // Consume the click only after mount so Strict Mode's setup/cleanup replay cannot submit twice.
+    const timer = window.setTimeout(() => {
+      const question = takeStarter()
+      if (!question) return
+      setScope('author')
+      setDraft(question)
+      void send(question, 'author')
+    }, 0)
     return () => {
+      window.clearTimeout(timer)
       document.removeEventListener('selectionchange', updateSelection)
       request.current?.abort()
     }
@@ -35,10 +44,8 @@ export default function ChatPanel({ initialRange, initialHistory, save, close }:
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight
   }, [history, pending, error])
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  async function send(question: string, source: typeof scope) {
     if (request.current) return
-    const question = draft.trim() || (scope === 'summary' ? 'Summarize this entire article in its original language.' : '')
     if (!question) return
     const controller = new AbortController()
     request.current = controller
@@ -47,9 +54,9 @@ export default function ChatPanel({ initialRange, initialHistory, save, close }:
     setError('')
     const progress = (s: string) => { if (!controller.signal.aborted) setStatus(s) }
     try {
-      const turn = scope === 'summary'
+      const turn = source === 'summary'
         ? await summarizeAll(question, controller.signal, progress)
-        : await answerQuestion(question, scope, selection, history, controller.signal, progress)
+        : await answerQuestion(question, source, selection, history, controller.signal, progress)
       if (controller.signal.aborted) return
       const next = [...history, turn]
       save(next)
@@ -103,10 +110,14 @@ export default function ChatPanel({ initialRange, initialHistory, save, close }:
         {pending && <p className={styles.question}>{pending}</p>}
         {error && <p role="alert" className={styles.error}>{error}</p>}
       </div>
-      <form onSubmit={send} className={styles.form}>
+      <form onSubmit={event => {
+        event.preventDefault()
+        void send(draft.trim() || (scope === 'summary' ? 'Summarize this entire article in its original language.' : ''), scope)
+      }} className={styles.form}>
         <label className={styles.scope}>Source
           <select value={scope} disabled={Boolean(pending)} onChange={e => { setScope(e.target.value as typeof scope); setError('') }}>
             <option value="page">This page</option><option value="site">Search all posts</option>
+            <option value="author">About the author</option>
             <option value="none">Question only</option>
             {hasArticle && <option value="summary">Full article summary · multiple requests</option>}
           </select>
