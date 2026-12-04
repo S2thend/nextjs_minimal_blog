@@ -25,12 +25,12 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
                   {post.metadata.title}
                 </Link>
                 {translations.map(version => {
-                  const label = version.language === 'zh' ? '[中]' : `[${version.language}]`
+                  const label = version.language === 'zh' ? '中' : version.language
                   return (
                     <Link key={version.post.slug} href={version.post.href} hrefLang={version.language}
-                      aria-label={`${label} ${version.post.metadata.title}`}
+                      aria-label={`[${label}] ${version.post.metadata.title}`}
                       className="relative ml-2 inline-block text-sm no-underline">
-                      {label}
+                      [<span className="underline underline-offset-2">{label}</span>]
                     </Link>
                   )
                 })}
