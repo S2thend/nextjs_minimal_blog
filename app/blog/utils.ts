@@ -38,13 +38,21 @@ function readMDXFile(filePath) {
 
 function getMDXData(dir) {
   let mdxFiles = getMDXFiles(dir)
+  const filesBySlug = new Map<string, string>()
   return mdxFiles.map((file) => {
     let { metadata, content } = readMDXFile(path.join(dir, file))
-    let slug = path.basename(file, path.extname(file))
+    // Static hosts decode URL segments before looking up files. Keep reserved
+    // delimiters out of the on-disk route name, including the escape marker.
+    const stem = path.basename(file, path.extname(file)).normalize('NFC')
+    const slug = stem.replace(/[~%?#\\]/g, (char) => '~' + char.charCodeAt(0).toString(16))
+    const previous = filesBySlug.get(slug)
+    if (previous) throw new Error(`Duplicate post URL for ${previous} and ${file}`)
+    filesBySlug.set(slug, file)
 
     return {
       metadata,
       slug,
+      href: `/blog/${encodeURIComponent(slug)}`,
       format: path.extname(file) === '.mdx' ? 'mdx' : 'md',
       content,
     }
@@ -53,6 +61,16 @@ function getMDXData(dir) {
 
 export function getBlogPosts() {
   return getMDXData(path.join(process.cwd(), 'app', 'blog', 'posts'))
+}
+
+export function getPostByRouteSlug(segment: string) {
+  const posts = getBlogPosts()
+  try {
+    const slug = decodeURIComponent(segment).normalize('NFC')
+    return posts.find((entry) => entry.slug === slug)
+  } catch {
+    return undefined
+  }
 }
 
 export function formatDate(date: string, includeRelative = false) {

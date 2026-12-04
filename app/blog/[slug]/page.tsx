@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
-import { formatDate, getBlogPosts } from 'app/blog/utils'
+import { formatDate, getBlogPosts, getPostByRouteSlug } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -18,7 +18,7 @@ type PostPageProps = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: PostPageProps) {
   const { slug } = await params
-  let post = getBlogPosts().find((post) => post.slug === slug)
+  let post = getPostByRouteSlug(slug)
   if (!post) {
     return
   }
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PostPageProps) {
       description,
       type: 'article',
       publishedTime,
-      url: `${baseUrl}/blog/${post.slug}`,
+      url: `${baseUrl}${post.href}`,
       images: [
         {
           url: ogImage,
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: PostPageProps) {
 
 export default async function Blog({ params }: PostPageProps) {
   const { slug } = await params
-  let post = getBlogPosts().find((post) => post.slug === slug)
+  let post = getPostByRouteSlug(slug)
 
   if (!post) {
     notFound()
@@ -85,7 +85,7 @@ export default async function Blog({ params }: PostPageProps) {
 
   This content may be freely reproduced, displayed, modified, or distributed with proper attribution to ${NAME} and a link to the article: 
   
-  ${NAME}(${post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date}). ${post.metadata.title}. ${baseUrl}/blog/${post.slug}.
+  ${NAME}(${post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date}). ${post.metadata.title}. ${baseUrl}${post.href}.
   `
 
   const texRef =
@@ -98,7 +98,7 @@ export default async function Blog({ params }: PostPageProps) {
       year = {${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()}},
       publisher = {${siteName}},
       journal = {${siteName}},
-      url={${baseUrl}/blog/${post.slug}}
+      url={${baseUrl}${post.href}}
     }
     \`\`\`
   `
@@ -120,7 +120,7 @@ export default async function Blog({ params }: PostPageProps) {
             image: post.metadata.image
               ? `${baseUrl}${post.metadata.image}`
               : `/og?title=${encodeURIComponent(post.metadata.title)}`,
-            url: `${baseUrl}/blog/${post.slug}`,
+            url: `${baseUrl}${post.href}`,
             author: {
               '@type': 'Person',
               name: NAME,
