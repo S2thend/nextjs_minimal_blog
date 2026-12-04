@@ -41,6 +41,18 @@ npm run dev
 
 To deploy a fork, import your repository into [Vercel](https://vercel.com/new).
 
+## Google Analytics and ads
+
+Edit the `GOOGLE` object in `blog.config.ts`. Each integration is optional.
+
+| Config field | ID to enter | Purpose |
+| --- | --- | --- |
+| `analyticsMeasurementId` | GA4 measurement ID starting with `G-` | Count page views. In the GA4 web stream, enable enhanced measurement for page changes based on browser history so navigation between posts is counted. |
+| `adsTagId` | Google Ads tag ID starting with `AW-` | Install the sitewide campaign measurement tag. Specific conversion actions have their own setup in Google Ads. |
+| `adSensePublisherId` | AdSense publisher ID starting with `ca-pub-` | Display ads. Add the site to AdSense and turn on Auto ads in your account. |
+
+Clear a field to turn that integration off. Rebuild and redeploy the static site after editing these settings.
+
 ## Post search
 
 Run `npm run build` to export the site and build the bilingual full-text index.

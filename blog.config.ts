@@ -8,6 +8,14 @@ export const NAME= 'borui'
 export const REPOSITORY_URL = 'https://github.com/S2thend/nextjs_minimal_blog'
 export const DEPLOY_URL = `https://vercel.com/new/clone?repository-url=${encodeURIComponent(REPOSITORY_URL)}`
 export const PAGINATION_PER_PAGE = 8
+
+// Set only the IDs you want to use. An empty value disables that integration.
+export const GOOGLE = {
+  analyticsMeasurementId: '', // G-… (GA4 page views)
+  adsTagId: '',               // AW-… (Google Ads campaign measurement)
+  adSensePublisherId: '',     // ca-pub-… (display ads on the blog)
+}
+
 export const AVATAR = "https://avatars.githubusercontent.com/u/81468081"
 export const HOME_CONTENT = 
     `I'm a Vim enthusiast and tab advocate, finding unmatched efficiency in
