@@ -67,17 +67,27 @@ export default function ChatPanel({ initialRange, initialHistory, save, close }:
       }
     }
   }
-  function cancel() {
+  function stopRequest() {
     request.current?.abort()
     request.current = null
     setPending('')
-    setStatus('Cancelled.')
+  }
+  function clearChat() {
+    stopRequest()
+    save([])
+    setHistory([])
+    if (pending) setDraft('')
+    setError('')
+    setStatus('Conversation cleared.')
+    input.current?.focus()
   }
   return (
     <section role="dialog" aria-labelledby="page-chat-title" className={styles.panel}
       onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); close() } }}>
       <header className={styles.header}>
         <div><h2 id="page-chat-title">Ask this page</h2><p title={pageTitle()}>{pageTitle()}</p></div>
+        <button type="button" className={styles.clear} onClick={clearChat}
+          disabled={!history.length && !pending && !error}>Clear chat</button>
         <button type="button" onClick={close} className={styles.close} aria-label="Close chat">×</button>
       </header>
       <div ref={log} className={styles.log} role="log" aria-label="Conversation">
@@ -114,7 +124,7 @@ export default function ChatPanel({ initialRange, initialHistory, save, close }:
           }} />
         <p className={styles.note}>Sending shares your question and included context with AI Horde community workers.</p>
         <div className={styles.actions}><span role="status">{status}</span>
-          {pending ? <button type="button" onClick={cancel}>Cancel</button>
+          {pending ? <button type="button" onClick={() => { stopRequest(); setStatus('Cancelled.') }}>Cancel</button>
             : <button type="submit" disabled={!draft.trim() && scope !== 'summary'}>{scope === 'summary' ? 'Summarize' : 'Send'}</button>}
         </div>
       </form>

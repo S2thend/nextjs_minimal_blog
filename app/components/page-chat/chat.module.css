@@ -43,6 +43,8 @@
 .header, .actions, .scope, .quote { display: flex; align-items: center; gap: .5rem; }
 .header { padding: .75rem 1rem; border-bottom: 1px solid var(--line); justify-content: space-between; }
 .header div { min-width: 0; }
+.clear { flex: none; margin-left: auto; min-height: 2.5rem; padding-inline: .4rem; font-size: .85rem; color: var(--muted); }
+.clear:hover:enabled { color: var(--ink); text-decoration: underline; }
 .header h2 { font-weight: 650; font-size: 1.1rem; }
 .header p, .note, .scope, .references, .actions span { color: var(--muted); font-size: .8rem; }
 .header p, .quote span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
