@@ -149,6 +149,34 @@ table {
   text-wrap: balance;
 }
 
+.cite-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: #365e52;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cite-trigger:hover,
+.cite-trigger[aria-expanded='true'] {
+  background-color: #27463d;
+}
+
+.cite-trigger:focus-visible {
+  outline: 2px solid #365e52;
+  outline-offset: 3px;
+}
+
+.cite-mark {
+  font: bold 1.75rem/1 Georgia, serif;
+  transform: translateY(0.15em);
+}
+
 .site-nav {
   --nav-link-padding: clamp(6px, 1vw, 12px);
   display: flex;

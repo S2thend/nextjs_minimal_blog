@@ -1,5 +1,8 @@
+import { createHash } from 'node:crypto'
 import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
+import { CiteButton } from 'app/components/cite-button'
+import { CitableArticle } from 'app/components/citable-article'
 import { formatDate, getBlogPosts, getPostByRouteSlug } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import remarkMath from 'remark-math'
@@ -82,29 +85,22 @@ export default async function Blog({ params }: PostPageProps) {
     parseFrontmatter: false,
   }
 
-  const copyright =
-  `
-  © ${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()} ${NAME}. All rights reserved.
+  const published = (post.metadata.publishedAt || post.metadata.date).split(/[T ]/)[0]
+  const year = published.slice(0, 4)
+  const attribution = `${NAME} (${published}). ${post.metadata.title}.`
+  const articleUrl = `${baseUrl}${post.href}`
+  const citationKey = `${NAME}${year}-${createHash('sha256').update(post.slug).digest('hex').slice(0, 8)}`
+  const fields = `@misc{${citationKey},
+  author = {${NAME}},
+  title = {{${post.metadata.title}}},
+  year = {${year}},
+  publisher = {${siteName}},`
+  const copyright = `© ${year} ${NAME}. All rights reserved.
 
-  This content may be freely reproduced, displayed, modified, or distributed with proper attribution to ${NAME} and a link to the article: 
-  
-  ${NAME}(${post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date}). ${post.metadata.title}. ${baseUrl}${post.href}.
-  `
+This content may be freely reproduced, displayed, modified, or distributed with proper attribution to ${NAME} and a link to the article:
 
-  const texRef =
-  `
-    \`\`\`
-    @misc{
-      ${NAME}${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()},
-      author = {${NAME}},
-      title = {${post.metadata.title}},
-      year = {${new Date(post.metadata.publishedAt?post.metadata.publishedAt:post.metadata.date).getFullYear().toString()}},
-      publisher = {${siteName}},
-      journal = {${siteName}},
-      url={${baseUrl}${post.href}}
-    }
-    \`\`\`
-  `
+${attribution} ${articleUrl}`
+  const texRef = ['```', fields, `  url = {${articleUrl}}`, '}', '```'].join('\n')
 
   return (
     <section data-pagefind-body style={{
@@ -137,14 +133,15 @@ export default async function Blog({ params }: PostPageProps) {
       <h1 data-pagefind-meta="title" data-pagefind-weight="10" className="title" style={{ fontSize: 26, lineHeight: 1.4, fontWeight: 650, marginBottom: 10 }}>
         {post.metadata.title}
       </h1>
-      <div data-pagefind-ignore className="flex justify-between items-center mt-2 mb-8 text-sm">
+      <div data-pagefind-ignore className="mt-2 mb-8 text-sm">
         <p style={{ fontSize: 14, color: '#59636a' }}>
           {formatDate(post.metadata.publishedAt?post.metadata.publishedAt:(post.metadata.date.split(" ")[0]+"T"+post.metadata.date.split(" ")[1]))}
         </p>
+        <CiteButton attribution={attribution} bibtexFields={fields} />
       </div>
-      <article className="prose">
+      <CitableArticle attribution={attribution}>
         <CustomMDX source={post.content} options={options}/>
-      </article>
+      </CitableArticle>
       <footer data-pagefind-ignore style={{ borderTop: '1px solid #d7dde0', marginTop: 28, paddingTop: 12, fontSize: 14 }}>
         <p style={{ whiteSpace: 'pre-line' }}>{copyright.trim()}</p>
         <CustomMDX source={texRef} options={{ mdxOptions: { rehypePlugins: [articleStyle] } }} />
