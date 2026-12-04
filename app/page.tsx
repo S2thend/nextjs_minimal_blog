@@ -7,9 +7,9 @@ export default function Page() {
       <h1 className="mb-8 text-2xl font-semibold tracking-tighter">
         {HOME_TITLE}
       </h1>
-      <p className="mb-4 prose">
+      <div className="mb-4 prose">
         <CustomMDX source={HOME_CONTENT}/>
-      </p>
+      </div>
     </section>
   )
 }

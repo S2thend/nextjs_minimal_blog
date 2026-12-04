@@ -48,13 +48,13 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'bg-gray-300 dark:bg-neutral-800 text-black dark:text-white rounded-lg px-6 py-8',
+        'bg-[#f7f7f5] dark:bg-neutral-800 text-black dark:text-white rounded-lg px-4 py-4 sm:px-6 sm:py-8',
         GeistSans.variable,
         GeistMono.variable
       )}
     >
-      <body className="antialiased max-w-xl mx-4 mt-8 lg:mx-auto">
-        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+      <body className="antialiased max-w-xl mx-auto sm:mt-8">
+        <main className="flex-auto min-w-0 flex flex-col sm:mt-6">
           <Navbar />
           {children}
           <Footer />

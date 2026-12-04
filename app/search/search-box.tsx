@@ -31,7 +31,7 @@ export default function SearchBox() {
   return (
     <>
       <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-      <div ref={container} />
+      <div id="post-search" ref={container} />
       {failed && <p role="alert">Search could not load. Please try again later.</p>}
       <noscript>Enable JavaScript to search the posts.</noscript>
       <Script src="/pagefind/pagefind-ui.js" onReady={() => setReady(true)} onError={() => setFailed(true)} />
