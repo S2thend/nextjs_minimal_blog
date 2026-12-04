@@ -53,6 +53,20 @@ Edit the `GOOGLE` object in `blog.config.ts`. Each integration is optional.
 
 Clear a field to turn that integration off. Rebuild and redeploy the static site after editing these settings.
 
+## Image watermarks
+
+Set `imageWatermark` in `blog.config.ts` to `{ text: 'example.com' }` and run
+`npm run build`. The default is `null`. During export, images in
+`public/assets/` receive a watermark in their published copies. Embedded
+Base64 PNG, JPEG, WebP, GIF and SVG article images are exported to
+`out/watermarked-images/`. External images keep their original URLs.
+
+Optional settings include `position` (four corners or `center`, default
+`bottom-right`), `fontSizeRatio` (0.025 of image width), `marginRatio` (0.02),
+`color` (`#ffffff`), `outlineColor` (`#000000`) and `opacity` (0.55).
+Use three- or six-digit hex colors. SVGs retain vector text and GIFs retain
+animation. Local development serves the source images.
+
 ## Post search
 
 Run `npm run build` to export the site and build the bilingual full-text index.

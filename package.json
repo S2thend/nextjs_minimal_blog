@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build.mjs",
     "start": "next start",
     "postbuild": "node scripts/index-posts.mjs"
   },
@@ -31,6 +31,8 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "jiti": "^2.5.1",
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6"
   }
 }

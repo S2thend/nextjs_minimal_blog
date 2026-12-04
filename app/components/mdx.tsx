@@ -1,3 +1,4 @@
+import { exportImageSource } from './inline-image'
 import Link from 'next/link'
 import Image from 'next/image'
 import { isValidElement, type ComponentProps, type ReactNode } from 'react'
@@ -47,7 +48,7 @@ function CustomLink(props) {
 }
 
 function RoundedImage(props) {
-  return <Image alt={props.alt} className="rounded-lg" {...props} />
+  return <Image alt={props.alt} className="rounded-lg" {...props} src={exportImageSource(props.src)} />
 }
 
 const tokenColors: Record<string, string> = {
@@ -77,6 +78,9 @@ function Code({ children, ...props }) {
 
 const components = {
   Image: RoundedImage,
+  img: (props: ComponentProps<'img'>) => (
+    <img {...props} src={exportImageSource(props.src)} />
+  ),
   a: CustomLink,
   pre: Pre,
   code: Code,

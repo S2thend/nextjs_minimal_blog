@@ -7,6 +7,19 @@ export const type= 'website'
 export const NAME= 'borui'
 export const REPOSITORY_URL = 'https://github.com/S2thend/nextjs_minimal_blog'
 export const DEPLOY_URL = `https://vercel.com/new/clone?repository-url=${encodeURIComponent(REPOSITORY_URL)}`
+export type ImageWatermark = {
+  text: string
+  position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center'
+  fontSizeRatio?: number
+  color?: string
+  opacity?: number
+  outlineColor?: string
+  marginRatio?: number
+}
+
+// Set to { text: 'example.com' } to watermark images in the static export.
+export const imageWatermark: ImageWatermark | null = null
+
 export const PAGINATION_PER_PAGE = 8
 export const CHAT_SYSTEM_PROMPT = ''
 
