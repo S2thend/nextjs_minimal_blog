@@ -22,7 +22,7 @@ export function AuthorInvitation({ active, ask, restoreFocus }: { active: boolea
     }
     if (dismissed || hovered || focused) return
     try { if (sessionStorage.getItem(dismissedKey)) return } catch { /* Storage is optional. */ }
-    const delay = visible ? 12000 : shownBefore.current ? 90000 : 8000
+    const delay = visible ? 30000 : shownBefore.current ? 90000 : 8000
     const timer = window.setTimeout(() => {
       if (!visible) shownBefore.current = true
       setVisible(!visible)
