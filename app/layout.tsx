@@ -7,6 +7,7 @@ import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
+import PageChat from './components/page-chat/launcher'
 import { baseUrl } from './sitemap'
 import { GOOGLE, title, description, locale, siteName, type } from '../blog.config'
 
@@ -66,6 +67,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </main>
+        <PageChat />
         {tagIds.length > 0 && (
           <>
             <Script id="google-tag-init">

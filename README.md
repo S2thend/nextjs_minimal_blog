@@ -64,3 +64,15 @@ Add a YAML list such as `tags: [React, Docker]` to post frontmatter to include
 the post in tag browsing. The search page initially shows the 12 most common
 tags. Use **Filter tags** to find a tag by name or expand the full list. Each
 post counts once per tag across all language editions, ignoring letter case.
+
+## Page chat
+
+Open the orange Clawd button to ask about the current page, quote selected
+text, or search all posts using the local Pagefind index. Sending a message
+shares the question and included context with anonymous AI Horde text workers.
+The source menu also offers question-only chat and a multi-request article
+summary. Conversations stay in tab memory, grouped by page. Closing the panel
+cancels an active request.
+
+The Clawd icon comes from [LobeHub Icons](https://github.com/lobehub/lobe-icons)
+and the chat uses [AI Horde](https://github.com/Haidra-Org/AI-Horde).
