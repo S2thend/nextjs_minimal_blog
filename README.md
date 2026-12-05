@@ -11,7 +11,7 @@ Publish technical articles in Markdown or MDX. Keep the original and its transla
 
 [Read a live blog built with this starter](https://caiborui.com) · [Try its search](https://caiborui.com/search) · [Quick start](#quick-start) · [Configuration](#configuration)
 
-[![The live blog showing full-text results for “tensor”, with matching passages from two articles](docs/images/blog-search.png)](https://caiborui.com/search)
+[![A hospital systems article with a Mermaid flowchart and the “Ask this page” assistant open beside it](docs/images/article-assistant.jpg)](https://caiborui.com/blog/2025-06-09-zh-kettle-spark-hadoop-power-bi-entrans)
 
 ## The reading experience
 
@@ -22,9 +22,18 @@ Publish technical articles in Markdown or MDX. Keep the original and its transla
 - **Read in light or dark mode.** The layout follows the system theme, from diagrams to code blocks. Geist typography and Tailwind styles carry through the archive and article pages.
 - **Find and share older writing.** Recent posts appear below the homepage introduction and continue into a paginated archive. Readers can subscribe through RSS. The export includes a sitemap, robots.txt, article JSON-LD and Open Graph metadata.
 
+<details>
+<summary>See how equations look in a published article</summary>
+
+[![A tensor parallelism article with inline matrix dimensions and a display equation for a linear layer](docs/images/article-math.jpg)](https://caiborui.com/blog/2025-07-10-zh-tensor-parallelism-dimensions-entrans)
+
+</details>
+
 ### Search and discovery
 
 Pagefind indexes article text during the production build. Queries run in the browser against files served with the site. Readers can also browse by frontmatter tags. The search page shows the 12 most common tags first and lets readers filter the full list. A tag counts once per article across its language editions.
+
+[![The live blog showing full-text results for “tensor”, with matching passages from two articles](docs/images/blog-search.jpg)](https://caiborui.com/search)
 
 ## Quick start
 
