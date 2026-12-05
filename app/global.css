@@ -269,6 +269,24 @@ table {
   padding-inline: 4px;
 }
 
+.pagination-link {
+  @apply inline-flex items-center gap-1.5 font-medium text-neutral-700 dark:text-neutral-300;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.pagination-link:hover,
+.pagination-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pagination-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 #post-search {
   --pagefind-ui-font: var(--font-geist-sans, system-ui), sans-serif;
   --pagefind-ui-background: #fff;

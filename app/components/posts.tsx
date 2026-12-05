@@ -33,35 +33,24 @@ export function BlogPosts({ pageNumber }: { pageNumber: number }) {
             </div>
           ))}
       </div>
-      <div className="flex flex-col items-center">
-        <span className="text-sm text-gray-700 dark:text-gray-400">
-          Showing <strong>{total ? start + 1 : 0}</strong> to <strong>{end}</strong> of <strong>{total}</strong> Entries
+      <nav
+        aria-label="Post pagination"
+        className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 border-t border-neutral-300 pt-2 text-sm dark:border-neutral-700"
+      >
+        {pageNumber > 1 && (
+          <Link href={`/${pageNumber - 1}`} rel="prev" className="pagination-link col-start-1 row-start-1 justify-self-start">
+            <span aria-hidden="true">←</span> Newer
+          </Link>
+        )}
+        <span className="col-start-2 row-start-1 text-center tabular-nums text-neutral-600 dark:text-neutral-400">
+          {total ? `${start + 1}–${end} of ${total} posts` : '0 posts'}
         </span>
-        <div className="inline-flex mt-2 xs:mt-0">
-          {pageNumber > 1 && (
-            <Link
-              href={`/${pageNumber - 1}`}
-              className="cursor-pointer flex items-center justify-center px-4 h-10 text-base font-medium text-white bg-gray-800 rounded-s hover:bg-gray-900 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-            >
-              <svg className="w-3.5 h-3.5 me-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
-                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 5H1m0 0 4 4M1 5l4-4"/>
-              </svg>
-              {`Previous(${pageNumber - 1})`}
-            </Link>
-          )}
-          {end < total && (
-            <Link
-              href={`/${pageNumber + 1}`}
-              className="cursor-pointer flex items-center justify-center px-4 h-10 text-base font-medium text-white bg-gray-800 border-0 border-s border-gray-700 rounded-e hover:bg-gray-900 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-            >
-              {`Next(${pageNumber + 1})`}
-              <svg className="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
-                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
-              </svg>
-            </Link>
-          )}
-        </div>
-      </div>
+        {end < total && (
+          <Link href={`/${pageNumber + 1}`} rel="next" className="pagination-link col-start-3 row-start-1 justify-self-end">
+            Older <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </nav>
     </>
   )
 }
