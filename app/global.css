@@ -29,10 +29,6 @@
   }
 }
 
-html {
-  min-width: 360px;
-}
-
 .prose .anchor {
   @apply absolute invisible no-underline;
 
@@ -100,6 +96,24 @@ html {
 
 .post-diagram {
   margin: 1.25rem 0;
+}
+
+.prose :not(.katex-display) > .katex {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding-block: 0.15em;
+}
+
+.prose .katex-display {
+  overflow-x: auto;
+  padding-block: 0.2em;
+}
+
+.prose .katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
 }
 
 .post-diagram > div > svg {
