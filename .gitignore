@@ -13,8 +13,11 @@
 /out/
 /public/
 
-# blog posts
-/app/blog/posts/
+# Include the starter posts in template deployments; keep local posts ignored.
+/app/blog/posts/*
+!/app/blog/posts/spaces-vs-tabs.md
+!/app/blog/posts/static-typing.mdx
+!/app/blog/posts/vim.mdx
 
 # production
 /build
