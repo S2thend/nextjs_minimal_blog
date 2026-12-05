@@ -58,7 +58,7 @@ export default function RootLayout({
         GeistMono.variable
       )}
     >
-      <body className="antialiased max-w-xl mx-auto sm:mt-8">
+      <body className="antialiased max-w-4xl mx-auto sm:mt-8">
         {publisherId ? (
           <script async crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(publisherId)}`} />
