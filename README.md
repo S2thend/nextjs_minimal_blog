@@ -22,19 +22,13 @@ Publish technical articles in Markdown or MDX. Keep the original and its transla
 - **Read in light or dark mode.** The layout follows the system theme, from diagrams to code blocks. Geist typography and Tailwind styles carry through the archive and article pages.
 - **Find and share older writing.** Recent posts appear below the homepage introduction and continue into a paginated archive. Readers can subscribe through RSS. The export includes a sitemap, robots.txt, article JSON-LD and Open Graph metadata.
 
-<details>
-<summary>See how to copy an article citation</summary>
+### Copy an article citation
 
 [![The “Cite this post” panel with Plain text selected, a formatted citation, and the “Copy citation” button](docs/images/article-citation.jpg)](https://caiborui.com/blog/2026-12-05-en-cat-meme-outpainting-and-physical-intuition)
 
-</details>
-
-<details>
-<summary>See how equations look in a published article</summary>
+### Equations in a published article
 
 [![A tensor parallelism article with inline matrix dimensions and a display equation for a linear layer](docs/images/article-math.jpg)](https://caiborui.com/blog/2025-07-10-zh-tensor-parallelism-dimensions-entrans)
-
-</details>
 
 ### Search and discovery
 
