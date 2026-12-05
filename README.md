@@ -1,95 +1,95 @@
-# Portfolio Blog Starter
+# Multilingual Markdown Blog Starter
 
-This is a porfolio site template complete with a blog. Includes:
+Publish technical articles in Markdown or MDX. Keep the original and its translations together, typeset equations with KaTeX, and draw diagrams in Mermaid. One build produces a static site and a full-text search index that readers can use in English or Chinese.
 
-- MDX and Markdown support
-- Optimized for SEO (sitemap, robots, JSON-LD schema)
-- RSS Feed
-- Dynamic OG images
-- Syntax highlighting
-- Tailwind v4
-- Vercel Speed Insights / Web Analytics
-- Geist font
-
-## Demo
-
-https://portfolio-blog-starter.vercel.app
-
-## How to Use
-
-You can choose from one of the following two methods to use this repository:
-
-### One-Click Deploy
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-171717?logo=nextdotjs&logoColor=white)](./package.json)
+[![Content formats](https://img.shields.io/badge/content-Markdown%20%2B%20MDX-334155)](#write-your-first-post)
+[![Search with Pagefind](https://img.shields.io/badge/search-Pagefind-176B61)](#search-and-discovery)
+[![Static HTML export](https://img.shields.io/badge/output-static%20HTML-36578B)](#deploy)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FS2thend%2Fnextjs_minimal_blog)
 
-### Clone and Deploy
+[Read a live blog built with this starter](https://caiborui.com) · [Try its search](https://caiborui.com/search) · [Quick start](#quick-start) · [Configuration](#configuration)
 
-Clone the repository and install its dependencies:
+[![The live blog showing full-text results for “tensor”, with matching passages from two articles](docs/images/blog-search.png)](https://caiborui.com/search)
 
-```bash
+## The reading experience
+
+- **Switch languages from the title.** Each article has one listing, with links to alternate editions beside its title. The same links appear below the heading on the article page. Original editions take precedence over translations.
+- **Publish code, equations and diagrams together.** Fenced code gets syntax highlighting, KaTeX handles inline and display math, and Mermaid diagrams scale to the article width and follow the reader’s light or dark theme. Markdown tables render as tables.
+- **Copy a passage into WeChat Official Accounts (微信公众号).** Inline article styles carry formatting into the editor. Copying even a short excerpt includes the author and source link. The **Cite this post** button also gives readers plain-text and BibTeX citations.
+- **Ask a question about a passage.** The floating assistant works without a personal API key. Readers can select text and open it, ask about the page, request an article summary, or search across posts for context. Sending a request shares the question and included context with AI Horde workers. Conversations stay in tab memory, grouped by page, and readers can clear them.
+- **Read in light or dark mode.** The layout follows the system theme, from diagrams to code blocks. Geist typography and Tailwind styles carry through the archive and article pages.
+- **Find and share older writing.** Recent posts appear below the homepage introduction and continue into a paginated archive. Readers can subscribe through RSS. The export includes a sitemap, robots.txt, article JSON-LD and Open Graph metadata.
+
+### Search and discovery
+
+Pagefind indexes article text during the production build. Queries run in the browser against files served with the site. Readers can also browse by frontmatter tags. The search page shows the 12 most common tags first and lets readers filter the full list. A tag counts once per article across its language editions.
+
+## Quick start
+
+Use Node.js 24 and npm. The public template includes three sample posts.
+
+```sh
 git clone https://github.com/S2thend/nextjs_minimal_blog.git
 cd nextjs_minimal_blog
 npm ci
-```
-
-Then, run Next.js in development mode:
-
-```bash
+npm run build
 npm run dev
 ```
 
-To deploy a fork, import your repository into [Vercel](https://vercel.com/new).
+Open [localhost:3000](http://localhost:3000). The initial build makes the search index available at `/search` in development. Rebuild to refresh search results after changing posts.
 
-## Google Analytics and ads
+## Write your first post
 
-Edit the `GOOGLE` object in `blog.config.ts`. Each integration is optional.
+Save a `.md` or `.mdx` file under `app/blog/posts/`. For example, `2026-01-15-en-attention.md` could start like this:
 
-| Config field | ID to enter | Purpose |
-| --- | --- | --- |
-| `analyticsMeasurementId` | GA4 measurement ID starting with `G-` | Count page views. In the GA4 web stream, enable enhanced measurement for page changes based on browser history so navigation between posts is counted. |
-| `adsTagId` | Google Ads tag ID starting with `AW-` | Install the sitewide campaign measurement tag. Specific conversion actions have their own setup in Google Ads. |
-| `adSensePublisherId` | AdSense publisher ID starting with `ca-pub-` | Display ads. Add the site to AdSense and turn on Auto ads in your account. |
+```markdown
+---
+title: "A visual guide to attention"
+publishedAt: "2026-01-15"
+summary: "Follow a query through a small attention layer."
+tags: [Transformers, PyTorch]
+lang: en
+---
 
-Clear a field to turn that integration off. Rebuild and redeploy the static site after editing these settings.
+An attention score compares a query $q$ with a key $k$.
+```
 
-## Image watermarks
+A leading date in the filename sets the publication date. For undated filenames the starter reads `publishedAt` or `date`. Unicode filenames work, including Chinese characters. Same-site links to matching `.md` and `.mdx` files resolve to published article URLs. Put assets in `public/assets/` and reference them as `/assets/…`. Markdown image syntax and HTML `<img>` tags are supported.
 
-Set `imageWatermark` in `blog.config.ts` to `{ text: 'example.com' }` and run
-`npm run build`. The default is `null`. During export, images in
-`public/assets/` receive a watermark in their published copies. Embedded
-Base64 PNG, JPEG, WebP, GIF and SVG article images are exported to
-`out/watermarked-images/`. External images keep their original URLs.
+By default, Git includes the three sample posts and ignores new posts and `public/`. To publish a new article from Git, explicitly add the files you intend to share, including any referenced assets, or adjust the ignore rules in your fork.
 
-Optional settings include `position` (four corners or `center`, default
-`bottom-right`), `fontSizeRatio` (0.025 of image width), `marginRatio` (0.02),
-`color` (`#ffffff`), `outlineColor` (`#000000`) and `opacity` (0.55).
-Use three- or six-digit hex colors. SVGs retain vector text and GIFs retain
-animation. Local development serves the source images.
+### Link language editions
 
-## Post search
+Keep the date and article name the same. A two- or three-letter language code identifies an edition. An ending such as `-zhtrans` marks a translation you supply.
 
-Run `npm run build` to export the site and build the bilingual full-text index.
-Deploy the entire `out/` folder, including `pagefind/`, on a static host that
-serves extensionless page URLs. The same generated index is available at
-`/search` during `npm run dev`; rebuild after editing posts to refresh it.
+| Files | What the archive shows |
+| --- | --- |
+| `2026-01-15-en-attention.md` and `2026-01-15-zh-attention.md` | The English original with a **[中]** link to the Chinese original. |
+| `2026-01-15-zh-attention.md` and `2026-01-15-zh-attention-entrans.md` | The Chinese original with an **[en]** link to its English translation. |
 
-Add a YAML list such as `tags: [React, Docker]` to post frontmatter to include
-the post in tag browsing. The search page initially shows the 12 most common
-tags. Use **Filter tags** to find a tag by name or expand the full list. Each
-post counts once per tag across all language editions, ignoring letter case.
+## Configuration
 
-## Page chat
+Edit [blog.config.ts](./blog.config.ts) before publishing. Set `BASEURL` to the public origin of your fork so feed, sitemap and article URLs point to your domain.
 
-Open the orange Clawd button to ask about the current page, quote selected
-text, or search all posts using the local Pagefind index. Sending a message
-shares the question and included context with anonymous AI Horde text workers.
-The source menu also offers question-only chat and a multi-request article
-summary. Conversations stay in tab memory, grouped by page. Closing the panel
-cancels an active request.
+| Setting | What it controls |
+| --- | --- |
+| `title`, `description`, `siteName`, `locale`, `NAME` | Site metadata and author attribution. |
+| `HOME_TITLE`, `HOME_CONTENT`, `AVATAR` | Homepage introduction and the image shared by the navigation and browser tab. |
+| `REPOSITORY_URL`, `PAGINATION_PER_PAGE` | Source and deployment links, and the number of posts on a page. |
+| `CHAT_SYSTEM_PROMPT` | Optional instructions for chat and summaries. Defaults to an empty string. |
+| `imageWatermark` | Optional build-time watermark. Defaults to `null`. |
+| `GOOGLE` | Optional GA4, Google Ads and AdSense settings. All three IDs start empty. |
 
-Set `CHAT_SYSTEM_PROMPT` in `blog.config.ts` to prepend custom instructions
-to chat and summary requests. It defaults to an empty string.
+**Watermarks.** Set `imageWatermark` to `{ text: 'example.com' }` to mark exported images while keeping source artwork intact. Configure `position`, `fontSizeRatio`, `marginRatio`, `color`, `outlineColor` and `opacity` to suit the artwork. Local asset images and supported embedded Base64 images are processed at export time. SVGs stay vector and animated GIFs keep their frames.
 
-The Clawd icon comes from [LobeHub Icons](https://github.com/lobehub/lobe-icons)
-and the chat uses [AI Horde](https://github.com/Haidra-Org/AI-Horde).
+**Analytics and ads.** Set `analyticsMeasurementId` to a `G-…` ID to enable GA4. For client-side navigation, enable history-based page changes in the GA4 web stream. Confirmed full-text searches emit a `search` event with `search_term` when a reader presses Enter or opens a result. Use `adsTagId` for a Google Ads `AW-…` tag and `adSensePublisherId` for an AdSense `ca-pub-…` ID. Configure conversion actions in Google Ads and Auto ads in AdSense. Leaving an ID empty keeps that Google integration off. The layout also includes Vercel Web Analytics and Speed Insights.
+
+## Deploy
+
+Use the **Deploy with Vercel** button above or import your fork with the Next.js preset. Set the build command to `npm run build` so the export and Pagefind indexing both run.
+
+For another static host, publish the entire `out/` directory, including `_next/` and `pagefind/`. Configure the host to serve extensionless URLs such as `/blog/vim` from their corresponding HTML files. Rebuild after editing content or settings.
+
+The page assistant uses [AI Horde](https://github.com/Haidra-Org/AI-Horde). Its Clawd icon is from [LobeHub Icons](https://github.com/lobehub/lobe-icons).
