@@ -6,6 +6,7 @@ export const locale= 'en_US'
 export const type= 'website'
 export const NAME= 'borui'
 export const REPOSITORY_URL = 'https://github.com/S2thend/nextjs_minimal_blog'
+export const CONTACT_EMAIL = ''
 export const DEPLOY_URL = `https://vercel.com/new/clone?repository-url=${encodeURIComponent(REPOSITORY_URL)}`
 export type ImageWatermark = {
   text: string

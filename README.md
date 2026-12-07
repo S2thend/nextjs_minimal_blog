@@ -96,6 +96,8 @@ Edit [blog.config.ts](./blog.config.ts) before publishing. Set `BASEURL` to the 
 
 **Analytics and ads.** Set `analyticsMeasurementId` to a `G-…` ID to enable GA4. For client-side navigation, enable history-based page changes in the GA4 web stream. Confirmed full-text searches emit a `search` event with `search_term` when a reader presses Enter or opens a result. Use `adsTagId` for a Google Ads `AW-…` tag and `adSensePublisherId` for an AdSense `ca-pub-…` ID. Configure conversion actions in Google Ads and Auto ads in AdSense. Leaving an ID empty keeps that Google integration off. The layout also includes Vercel Web Analytics and Speed Insights.
 
+**Contact button.** Set `CONTACT_EMAIL` in `blog.config.ts` and rebuild to display a **Contact** link below the homepage introduction. Clicking it opens the visitor's email app. A `CONTACT_EMAIL` value in the build environment or root `.env` file overrides the configured address. An empty value hides the link.
+
 ### Article comments with Remark42
 
 Deploy a Remark42 1.18 instance with a persistent volume and enable a sign-in method. In the blog's build environment or root `.env` file, set the instance URL and the matching backend `SITE` value, then rebuild the blog. Leaving `REMARK42_HOST` empty disables comments. All language editions in an article group share the public URL of its primary edition as their thread ID. Adding a translation such as `-entrans` to an existing original keeps its comments together. If you change the primary edition's URL, migrate the thread using the [Remark42 URL migration guide](https://remark42.com/docs/backup/url-migration/). [Remark42 installation guide](https://remark42.com/docs/getting-started/installation/)
