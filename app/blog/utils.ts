@@ -107,14 +107,14 @@ export function getBlogPostGroups(posts = getBlogPosts()) {
   })
 }
 
-export function getOtherPostEditions(slug: string, posts: ReturnType<typeof getBlogPosts>) {
+export function getPostEditions(post: ReturnType<typeof getBlogPosts>[number], posts: ReturnType<typeof getBlogPosts>) {
   for (const { primary, translations } of getBlogPostGroups(posts)) {
-    if (primary.post.slug === slug) return translations
-    if (translations.some(version => version.post.slug === slug)) {
-      return [primary, ...translations.filter(version => version.post.slug !== slug)]
+    if (primary.post.slug === post.slug) return { primary: primary.post, others: translations }
+    if (translations.some(version => version.post.slug === post.slug)) {
+      return { primary: primary.post, others: [primary, ...translations.filter(version => version.post.slug !== post.slug)] }
     }
   }
-  return []
+  return { primary: post, others: [] }
 }
 
 export function getPostByRouteSlug(segment: string, posts = getBlogPosts()) {

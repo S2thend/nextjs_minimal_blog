@@ -96,6 +96,22 @@ Edit [blog.config.ts](./blog.config.ts) before publishing. Set `BASEURL` to the 
 
 **Analytics and ads.** Set `analyticsMeasurementId` to a `G-…` ID to enable GA4. For client-side navigation, enable history-based page changes in the GA4 web stream. Confirmed full-text searches emit a `search` event with `search_term` when a reader presses Enter or opens a result. Use `adsTagId` for a Google Ads `AW-…` tag and `adSensePublisherId` for an AdSense `ca-pub-…` ID. Configure conversion actions in Google Ads and Auto ads in AdSense. Leaving an ID empty keeps that Google integration off. The layout also includes Vercel Web Analytics and Speed Insights.
 
+### Article comments with Remark42
+
+Deploy a Remark42 1.18 instance with a persistent volume and enable a sign-in method. In the blog's build environment or root `.env` file, set the instance URL and the matching backend `SITE` value, then rebuild the blog. Leaving `REMARK42_HOST` empty disables comments. All language editions in an article group share the public URL of its primary edition as their thread ID. Adding a translation such as `-entrans` to an existing original keeps its comments together. If you change the primary edition's URL, migrate the thread using the [Remark42 URL migration guide](https://remark42.com/docs/backup/url-migration/). [Remark42 installation guide](https://remark42.com/docs/getting-started/installation/)
+
+```dotenv
+REMARK42_HOST=https://comments.example.com
+REMARK42_SITE_ID=remark
+```
+
+With the official Docker volume mapping, Remark42 stores one binary BoltDB file per site in `./var` on the server running Compose (`/srv/var` inside the container). It writes daily compressed backups to `./var/backup/`. For a manual export, enable `ADMIN_PASSWD` on the Remark42 server and run these commands from its Compose directory, replacing `remark` with your site ID. The output is newline-delimited JSON. For a full migration, also copy the avatar and uploaded image directories, which default to `./var/avatars/` and `./var/pictures/`. [Remark42 backup guide](https://remark42.com/docs/backup/backup/)
+
+```sh
+docker exec remark42 remark42 backup -s remark -f comments-export.gz
+gzip -dc ./var/backup/comments-export.gz > comments-export.jsonl
+```
+
 ## Deploy
 
 Use the **Deploy with Vercel** button above or import your fork with the Next.js preset. Set the build command to `npm run build` so the export and Pagefind indexing both run.

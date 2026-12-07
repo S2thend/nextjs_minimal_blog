@@ -4,7 +4,8 @@ import { CustomMDX } from 'app/components/mdx'
 import { CiteButton } from 'app/components/cite-button'
 import { CitableArticle } from 'app/components/citable-article'
 import { EditionLinks } from 'app/components/edition-links'
-import { formatDate, getBlogPosts, getOtherPostEditions, getPostByRouteSlug } from 'app/blog/utils'
+import { Remark42Comments } from 'app/components/remark42-comments'
+import { formatDate, getBlogPosts, getPostEditions, getPostByRouteSlug } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
@@ -91,11 +92,12 @@ export default async function Blog({ params }: PostPageProps) {
     parseFrontmatter: false,
   }
 
-  const otherEditions = getOtherPostEditions(post.slug, posts)
+  const { primary, others: otherEditions } = getPostEditions(post, posts)
   const published = post.publishedOn
   const year = published.slice(0, 4)
   const attribution = `${NAME} (${published}). ${post.metadata.title}.`
   const articleUrl = `${baseUrl}${post.href}`
+  const commentHost = process.env.REMARK42_HOST?.trim().replace(/\/+$/, '')
   const citationKey = `${NAME}${year}-${createHash('sha256').update(post.slug).digest('hex').slice(0, 8)}`
   const fields = `@misc{${citationKey},
   author = {${NAME}},
@@ -160,6 +162,14 @@ ${attribution} ${articleUrl}`
         <p style={{ whiteSpace: 'pre-line' }}>{copyright.trim()}</p>
         <CustomMDX source={texRef} options={{ mdxOptions: { rehypePlugins: [articleStyle] } }} />
       </footer>
+      {commentHost && (
+        <Remark42Comments
+          host={commentHost}
+          siteId={process.env.REMARK42_SITE_ID || 'remark'}
+          url={`${baseUrl}${primary.href}`}
+          title={primary.metadata.title}
+        />
+      )}
     </section>
   )
 }
