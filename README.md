@@ -107,6 +107,17 @@ REMARK42_HOST=https://comments.example.com
 REMARK42_SITE_ID=remark
 ```
 
+For a single Docker host with Nginx, use [the Compose file](deploy/remark42/compose.yaml) and include [the location file](deploy/remark42/nginx-location.conf) inside the blog's HTTPS server block. This configuration exposes Remark42 at `/remark42/`. Point `REMARK42_HOST` at that public URL, such as `https://blog.example.com/remark42`. Readers must sign in to post. The proxy allows viewing existing pictures and denies uploads.
+
+Keep the public URL and site ID in the blog's root `.env.production`. On the server, create a private `/etc/remark42/secrets.env` containing a persistent, randomly generated `SECRET` and the credentials for your chosen login provider. For GitHub, set `AUTH_GITHUB_CID` and `AUTH_GITHUB_CSEC` and register `${REMARK42_HOST}/auth/github/callback` as the callback URL. Create the writable data directory `/srv/remark42/var`. From the repository root, apply the deployment and verify the login providers before publishing the blog build. [Remark42 authentication settings](https://remark42.com/docs/configuration/authorization/)
+
+```sh
+docker compose --env-file .env.production -f deploy/remark42/compose.yaml up -d
+curl -fsS 'http://127.0.0.1:8080/api/v1/config?site=remark'
+```
+
+With this Compose file, the host-side paths described below start at `/srv/remark42/var` and the export is written to `/srv/remark42/var/backup/`.
+
 With the official Docker volume mapping, Remark42 stores one binary BoltDB file per site in `./var` on the server running Compose (`/srv/var` inside the container). It writes daily compressed backups to `./var/backup/`. For a manual export, enable `ADMIN_PASSWD` on the Remark42 server and run these commands from its Compose directory, replacing `remark` with your site ID. The output is newline-delimited JSON. For a full migration, also copy the avatar and uploaded image directories, which default to `./var/avatars/` and `./var/pictures/`. [Remark42 backup guide](https://remark42.com/docs/backup/backup/)
 
 ```sh

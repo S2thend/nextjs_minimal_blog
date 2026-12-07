@@ -1,0 +1,19 @@
+name: blog-comments
+
+services:
+  remark42:
+    image: ghcr.io/umputun/remark42:v1.18.0@sha256:00a803ffdde34e8f239eef3e46adbeac44b9ef1a2f366e8b86b413d6908f3ac3
+    container_name: remark42
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - /srv/remark42/var:/srv/var
+    env_file:
+      - /etc/remark42/secrets.env
+    environment:
+      REMARK_URL: ${REMARK42_HOST:?Set the public Remark42 URL}
+      SITE: ${REMARK42_SITE_ID:-remark}
+      AUTH_ANON: "false"
+      ALLOWED_HOSTS: "'self'"
+      AUTH_SAME_SITE: lax
